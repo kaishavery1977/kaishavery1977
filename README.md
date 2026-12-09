@@ -1,0 +1,74 @@
+# 👋 Hi, I'm Kais Havery
+
+<p align="center">
+  <img src="assets/profile-banner.png" width="100%" alt="Kais Havery — Aspiring Software Developer and AI Enthusiast">
+</p>
+
+### Aspiring Software Developer & AI Enthusiast
+
+BSc Computer Science student at **Smt. Chandibai Himathmal Mansukhani College** (Kalyan, Maharashtra), building practical digital products across Android, web, and AI-assisted development. I enjoy turning ideas into working prototypes — end to end — and learning how real products are engineered, tested, and shipped.
+
+> **Open to internships** in software development, web development, Android/iOS development, AI-assisted development, automation, or related roles.
+
+<p>
+  <a href="https://www.linkedin.com/in/kais-havery"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn"></a>
+  <a href="mailto:kaishavery1977@gmail.com"><img src="https://img.shields.io/badge/Email-kaishavery1977%40gmail.com-D14836?style=for-the-badge&amp;logo=gmail&amp;logoColor=white" alt="Email"></a>
+  <a href="https://github.com/kaishavery1977/tictactoe-online"><img src="https://img.shields.io/badge/GitHub-tictactoe--online-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Featured GitHub repo"></a>
+</p>
+
+---
+
+## 🚀 Featured Project — Tic Tac Toe 3D · Neon Future
+
+A native Android 3D tic-tac-toe game built **without a game engine, Gradle, or third-party runtime libraries**.
+
+- 🎮 **Custom OpenGL ES 3.0 engine** with GLSL shaders, procedural meshes and particles
+- 🤖 **Easy / Medium / perfect-minimax Hard AI** — Hard is provably unbeatable (200-game test proof)
+- 🌐 **Server-authoritative online multiplayer** in Python stdlib — room codes, reconnects, rematches, read-only spectators, auto-forfeit
+- 🔊 Procedural music + synthesised SFX, 6 avatars, 7 neon themes, local stats &amp; leaderboard
+- 📦 Signed APK ≈ **113 KB** · full CI (Python + Java tests + Android build check), CodeQL, Apache-2.0
+
+<p>
+  <a href="https://kaishavery1977.github.io/tictactoe-online/"><b>▶️ Play the live browser demo</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/kaishavery1977/tictactoe-online">View source</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/kaishavery1977/tictactoe-online/releases/tag/v1.0.1">Download v1.0.1</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/kaishavery1977/tictactoe-online/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+</p>
+
+---
+
+## 🛠️ What I Build
+
+|  |  |
+|---|---|
+| 🌐 **Web &amp; landing pages** — modern, responsive sites | 📱 **Mobile apps** — Android &amp; iOS development |
+| 🤖 **AI / vibe coding** — rapid functional prototypes | ⚙️ **Automation** — practical workflows that save time |
+
+## 🧰 Technical Skills
+
+**Languages:** Python · Java · HTML &nbsp;|&nbsp; **Data &amp; tools:** DBMS · SQL · Linux basics · MS Office Suite
+
+**Development:** Android · Web development · iOS exposure · AI-assisted (vibe) coding · Git &amp; GitHub
+
+**Strengths:** team collaboration · adaptive learning · technical communication · proactive execution
+
+---
+
+## 🎓 Education &amp; Certification
+
+- **BSc Computer Science** — Smt. Chandibai Himathmal Mansukhani College
+- **Artificial Intelligence Workshop** — Be10x (Deep Dive Workshop)
+
+---
+
+## 📫 Let's Connect
+
+- 💼 LinkedIn: [linkedin.com/in/kais-havery](https://www.linkedin.com/in/kais-havery)
+- ✉️ Email: [kaishavery1977@gmail.com](mailto:kaishavery1977@gmail.com)
+- 📍 Kalyan, Maharashtra, India · 🌐 English, Hindi
+- 🎯 Currently: **open to internships** — software / web / Android / AI-assisted development roles
+
+<p align="center"><i>Thanks for stopping by — feel free to explore my pinned repositories and reach out via LinkedIn or email.</i></p>

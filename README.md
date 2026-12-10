@@ -18,6 +18,27 @@ BSc Computer Science student at **Smt. Chandibai Himathmal Mansukhani College** 
 
 ---
 
+## 🚀 Featured Projects
+
+### 🎨 ArtVault — Secure Offline-First Art Collection Manager (Flutter)
+
+One Flutter codebase for **Web + Android**, synced across devices in ~2–3 seconds.
+
+- 🔐 AES-256 encrypted Hive vault, PBKDF2 app lock, biometrics + MobileFaceNet face unlock
+- ☁️ Firebase/Supabase real-time sync with persistent offline retry queue; offline-first
+- 💳 Server-verified Pro purchases (Razorpay + Google Play) via Cloud Functions
+- 🧪 44 test files; analyzer/format/coverage, Gitleaks, deploy-preview &amp; Lighthouse CI
+
+<p>
+  <a href="https://artvault-d69d0.web.app/"><b>🌐 Open the live web app</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/kaishavery1977/artvault">View source</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/kaishavery1977/artvault/releases/tag/v0.1.0">Release v0.1.0</a>
+</p>
+
+---
+
 ## 🚀 Featured Project — Tic Tac Toe 3D · Neon Future
 
 A native Android 3D tic-tac-toe game built **without a game engine, Gradle, or third-party runtime libraries**.

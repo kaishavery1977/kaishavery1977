@@ -70,9 +70,15 @@ A native Android 3D tic-tac-toe game built **without a game engine, Gradle, or t
 
 ## 🧰 Technical Skills
 
-**Languages:** Python · Java · HTML &nbsp;|&nbsp; **Data &amp; tools:** DBMS · SQL · Linux basics · MS Office Suite
+**Languages:** Dart · Java · Python · HTML &nbsp;|&nbsp; **Data:** SQL · DBMS
 
-**Development:** Android · Web development · iOS exposure · AI-assisted (vibe) coding · Git &amp; GitHub
+**Mobile & graphics:** Flutter · Android SDK · OpenGL ES / GLSL · Panda3D · Pygame
+
+**Cloud & backend:** Firebase (Auth, Firestore, Storage, Hosting, Functions) · Supabase · REST APIs · real-time sync · offline-first storage
+
+**Tools & quality:** Git & GitHub · GitHub Actions CI/CD · CodeQL · Gitleaks · Lighthouse CI · unit/widget testing
+
+**Also:** Linux basics · MS Office Suite · AI-assisted (vibe) coding & automation
 
 **Strengths:** team collaboration · adaptive learning · technical communication · proactive execution
 
@@ -80,8 +86,15 @@ A native Android 3D tic-tac-toe game built **without a game engine, Gradle, or t
 
 ## 🎓 Education &amp; Certification
 
-- **BSc Computer Science** — Smt. Chandibai Himathmal Mansukhani College
-- **Artificial Intelligence Workshop** — Be10x (Deep Dive Workshop)
+- **BSc Computer Science (Second Year)** — Smt. Chandibai Himathmal Mansukhani College, Kalyan
+- **Python Programming Certificate** (2026)
+- **Introduction to Artificial Intelligence** — Procoders SUPER CODERS Program (Sep 2021 – Feb 2022)
+- **AI Tools & ChatGPT Workshop** — Be10x (Mar 2026): AI presentations, data analysis, coding & debugging
+- **Cyber Job Simulation** — Deloitte via Forage (Jun 2026)
+- **Data Analytics Job Simulation** — Deloitte via Forage (Jan–Jun 2026)
+- **Customer Service Job Simulation** — Forage (Jun 2026)
+- **Qiskit Fall Fest 2026** — IBM Quantum participation (Oct 2026)
+- **Internship Common Aptitude Test (ICAT)** — participation (Jan 2026)
 
 ---
 

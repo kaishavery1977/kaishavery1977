@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kais Havery — Aspiring Software Developer & AI Enthusiast</title>
 <meta name="description" content="Portfolio of Kais Havery: ArtVault (Flutter web + Android, real-time sync), Tic Tac Toe 3D (custom OpenGL engine + minimax AI), Aqua Rivals 2D & 3D games. Open to internships.">
 <meta property="og:type" content="website">
@@ -173,9 +173,10 @@ footer .heart{color:#ff7aa8}
   animation:introUp .8s 1.8s both}
 .intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:99px;
   animation:introFill 5.6s 1.8s cubic-bezier(.25,.7,.3,1) forwards}
-.intro-skip{position:absolute;right:22px;bottom:20px;color:var(--mut);font-size:13px;border:1px solid var(--line);
-  background:#0b1224aa;padding:10px 17px;border-radius:999px;animation:introUp .8s 2.2s both}
-.intro-hint{position:absolute;left:22px;bottom:20px;color:#5f7ca3;font-size:13px;animation:introUp .8s 2.4s both}
+.intro-skip{position:absolute;right:22px;bottom:calc(16px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:13px;font-family:inherit;cursor:pointer;border:1px solid var(--line);
+  background:#0b1224aa;padding:10px 17px;border-radius:999px;min-height:40px;animation:introUp .8s 2.2s both;z-index:9}
+.intro-skip:hover{color:#fff;border-color:var(--cyan)}
+.intro-hint{position:absolute;left:22px;bottom:calc(26px + env(safe-area-inset-bottom,0px));color:#5f7ca3;font-size:13px;animation:introUp .8s 2.4s both}
 @keyframes introPop{from{transform:scale(.35) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
 @keyframes introUp{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
 @keyframes introWord{from{transform:translateY(44px) scale(.92);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:blur(0)}}
@@ -224,7 +225,7 @@ body.intro-locked{overflow:hidden}
 .cine-cards-head{margin:0 0 18px;letter-spacing:.4em;font-size:12px;font-weight:800;color:var(--cyan)}
 .cine-big{font-size:clamp(30px,6.4vw,68px);font-weight:900;line-height:1.12;margin:0;text-transform:uppercase}
 .cine-big .w2line{display:block}
-.cine-big .wd{display:inline-block;opacity:0;animation:introUp .7s cubic-bezier(.2,.8,.2,1) both}
+.cine-big .wd{display:inline-block;opacity:0;animation:introUp .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
 .cine-big .grad{background:linear-gradient(92deg,var(--cyan),#9d7bff,var(--cyan));background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 .cine-smallmark{width:54px;height:54px;margin:0 auto 20px;border-radius:16px;display:flex;align-items:center;justify-content:center;
@@ -236,10 +237,12 @@ body.intro-locked{overflow:hidden}
 @media (max-width:640px){
   .cine-bar{height:0}
   #intro.play .cine-bar{animation-name:cineBarsM}
-  @keyframes cineBarsM{0%{height:0}7%{height:7vh}86%{height:7vh}100%{height:0}}
-  .cine-timecode{top:calc(7vh/2);font-size:11px}
+  @keyframes cineBarsM{0%{height:0}7%{height:5vh}86%{height:5vh}100%{height:0}}
+  .cine-timecode{top:calc(5vh/2);font-size:11px}
+  .cine-act{padding:8vh 16px}
   .cine-cards{gap:9px}
   .cine-card span{font-size:10px;letter-spacing:.08em;padding:8px 4px 10px}
+  .intro-bar{bottom:calc(5vh + 34px)}
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -262,8 +265,8 @@ body.intro-locked{overflow:hidden}
   .nav-in{flex-wrap:wrap;gap:8px}
   .nav-links{margin-left:0}
   .hero{padding-top:56px}
-  .intro-skip{bottom:auto;top:calc(7vh + 10px)}
-  .intro-hint{display:none}
+  .intro-skip{right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:44px;padding:12px 20px;font-size:14px}
+  .intro-hint{left:16px;bottom:calc(26px + env(safe-area-inset-bottom,0px));font-size:12px}
   .card .thumb{height:190px}
   .cine-bar{height:0}
 }
@@ -272,13 +275,23 @@ body.intro-locked{overflow:hidden}
 #intro.short.play .cine-bar{animation-duration:10s}
 #intro.short.play .act-logo,#intro.short.play .act-cards,#intro.short.play .act-final{animation-duration:10s}
 #intro.short.play .intro-bar i{animation-duration:8.2s}
-#intro.short .cine-card.c1{animation-delay:3.6s}
-#intro.short .cine-card.c2{animation-delay:3.85s}
-#intro.short .cine-card.c3{animation-delay:4.1s}
+#intro.short .cine-card.c1{animation-delay:3.8s}
+#intro.short .cine-card.c2{animation-delay:4.05s}
+#intro.short .cine-card.c3{animation-delay:4.3s}
+/* Scale the final-act word delays into the 10s cut (desktop --d values are
+   9.6–10.8s, which would fall AFTER the mobile dismiss at 10s) */
+#intro.short .cine-big .wd{animation-delay:calc(var(--d,0s) * 0.714)}
+/* Tighter act handoffs on mobile: less dead-air between acts */
+#intro.short.play .act-logo{animation-name:cineLogoM}
+#intro.short.play .act-cards{animation-name:cineCardsM}
+#intro.short.play .act-final{animation-name:cineFinalM}
+@keyframes cineLogoM{0%{opacity:0;transform:scale(1.05);filter:blur(8px)}7%{opacity:1;transform:none;filter:none}30%{opacity:1}36%{opacity:0;transform:translateY(-34px) scale(.95);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
+@keyframes cineCardsM{0%,32%{opacity:0;transform:translateY(52px) scale(.96);filter:blur(8px)}41%{opacity:1;transform:none;filter:none}62%{opacity:1}68%{opacity:0;transform:translateY(-40px) scale(.96);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
+@keyframes cineFinalM{0%,64%{opacity:0;transform:scale(1.06);filter:blur(9px)}73%{opacity:1;transform:none;filter:none}100%{opacity:1}}
 </style>
 </head>
 <body>
-<!-- Cinematic intro (14s film sequence, click / tap / any key to skip) -->
+<!-- Cinematic intro (14s desktop / 10s touch film; tap anywhere = sound, Skip button or Escape = skip) -->
 <div id="intro" role="dialog" aria-label="Kais Havery portfolio introduction">
   <canvas id="introCanvas" aria-hidden="true"></canvas>
   <div class="intro-beam b1" aria-hidden="true"></div>
@@ -300,7 +313,7 @@ body.intro-locked{overflow:hidden}
     </div>
     <div class="cine-act act-final">
       <div class="cine-smallmark">K</div>
-      <p class="cine-big"><span class="w2line"><span class="wd" style="animation-delay:9.6s">LET’S</span> <span class="wd" style="animation-delay:9.9s">BUILD</span> <span class="wd" style="animation-delay:10.2s"><span class="grad">SOMETHING</span></span></span><span class="w2line"><span class="wd" style="animation-delay:10.5s">GREAT</span> <span class="wd" style="animation-delay:10.8s"><span class="grad">TOGETHER</span></span></span></p>
+      <p class="cine-big"><span class="w2line"><span class="wd" style="--d:9.6s">LET’S</span> <span class="wd" style="--d:9.9s">BUILD</span> <span class="wd" style="--d:10.2s"><span class="grad">SOMETHING</span></span></span><span class="w2line"><span class="wd" style="--d:10.5s">GREAT</span> <span class="wd" style="--d:10.8s"><span class="grad">TOGETHER</span></span></span></p>
       <p class="cine-finalname">KAIS HAVERY · OPEN TO INTERNSHIPS</p>
     </div>
   </div>
@@ -310,8 +323,8 @@ body.intro-locked{overflow:hidden}
   <div class="cine-bar bottom" aria-hidden="true"></div>
   <div class="cine-timecode" aria-hidden="true"><b>●</b> <span id="cineTc">00:00</span></div>
   <div class="intro-bar" aria-hidden="true"><i></i></div>
-  <div class="intro-hint">🔊 Tap anywhere for sound</div>
-  <div class="intro-skip">Click anywhere to skip ›</div>
+  <div class="intro-hint" id="introHint">🔊 Tap anywhere for sound</div>
+  <button type="button" class="intro-skip" id="introSkip" aria-label="Skip intro">Skip intro ›</button>
 </div>
 
 <div class="orb one"></div><div class="orb two"></div>
@@ -461,8 +474,9 @@ body.intro-locked{overflow:hidden}
 
   /* --- cinematic intro: 14s film sequence, gesture-armed sound, skippable ---
      Browsers forbid audio before a user gesture, so sound cues start at the
-     first click/tap/keypress (which arms the AudioContext) — that first tap
-     does NOT skip; a second tap skips. Deep links + reduced-motion bypass. */
+     first tap/keypress (which arms the AudioContext). A tap anywhere on the
+     film ONLY arms sound — it never skips. The explicit Skip button (and
+     Escape) is the only thing that skips. Deep links + reduced-motion bypass. */
   var intro = document.getElementById("intro");
   var hasAnchor = /(^#)(projects|skills|journey|contact)$/.test(window.location.hash);
   var introTimers = [], introRaf = null;
@@ -534,6 +548,8 @@ body.intro-locked{overflow:hidden}
       introTimers.push(setTimeout(tickTc, 250));
     })();
     var introDone = false;
+    var soundHint = document.getElementById("introHint");
+    var skipBtn = document.getElementById("introSkip");
     var dismissIntro = function(){
       if (introDone) return;
       introDone = true;
@@ -541,24 +557,33 @@ body.intro-locked{overflow:hidden}
       if (typeof cueTimers !== "undefined") { cueTimers.forEach(clearTimeout); cueTimers = []; }
       intro.classList.add("done");
       document.body.classList.remove("intro-locked");
-      window.removeEventListener("click", onIntroGesture, true);
+      window.removeEventListener("pointerdown", onIntroGesture, true);
       window.removeEventListener("keydown", onIntroGesture, true);
-      window.removeEventListener("touchstart", onIntroGesture, true);
       setTimeout(function(){ if (intro.parentNode) intro.parentNode.removeChild(intro); }, 480);
     };
-    var onIntroGesture = function(){
-      /* First gesture arms audio + starts cues (film keeps playing).
-         A second gesture skips straight to the portfolio. */
-      if (!audioArmed) {
-        audioArmed = true;
-        ensureCtx();
-        playCues(performance.now() - introStart);
-      } else {
-        dismissIntro();
-      }
+    var armSound = function(){
+      if (audioArmed) { sfx("click"); return; } /* repeat taps: soft tick, film keeps playing */
+      audioArmed = true;
+      ensureCtx();
+      playCues(performance.now() - introStart);
+      if (soundHint) soundHint.textContent = "🔊 Sound on";
     };
-    window.addEventListener("click", onIntroGesture, true);
-    window.addEventListener("touchstart", onIntroGesture, {capture:true, passive:true});
+    /* ONE pointerdown listener for mouse + touch + pen. The old code listened
+       to BOTH touchstart and click, so a single phone tap fired the handler
+       twice (touchstart, then the synthetic click) and skipped the film. */
+    var onIntroGesture = function(e){
+      if (e.type === "keydown") {
+        if (e.key === "Escape") { dismissIntro(); return; }
+        armSound(); return;
+      }
+      /* The Skip button is the only tap target that skips. */
+      if (skipBtn && e.target && e.target.closest && e.target.closest("#introSkip")) {
+        e.preventDefault();
+        dismissIntro(); return;
+      }
+      armSound();
+    };
+    window.addEventListener("pointerdown", onIntroGesture, true);
     window.addEventListener("keydown", onIntroGesture, true);
     introTimers.push(setTimeout(dismissIntro, INTRO_MS));
   } else if (intro) {

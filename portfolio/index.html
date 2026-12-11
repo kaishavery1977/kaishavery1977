@@ -138,7 +138,7 @@ footer .heart{color:#ff7aa8}
 /* --- cinematic intro (8s, skippable, sound on first interaction) --- */
 #intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;
   background:radial-gradient(1000px 560px at 78% 6%,#2a1660dd,transparent 62%),radial-gradient(900px 640px at 6% 108%,#07304add,transparent 62%),#04060d;
-  transition:opacity .8s ease,visibility .8s}
+  transition:opacity .45s ease,visibility .45s}
 #intro.done{opacity:0;visibility:hidden;pointer-events:none}
 #introCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .intro-vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 180px #000000cc}
@@ -513,7 +513,7 @@ body.intro-locked{overflow:hidden}
       window.removeEventListener("click", onIntroGesture, true);
       window.removeEventListener("keydown", onIntroGesture, true);
       window.removeEventListener("touchstart", onIntroGesture, true);
-      setTimeout(function(){ if (intro.parentNode) intro.parentNode.removeChild(intro); }, 850);
+      setTimeout(function(){ if (intro.parentNode) intro.parentNode.removeChild(intro); }, 480);
     };
     var onIntroGesture = function(){
       /* First gesture arms audio + starts cues (film keeps playing).

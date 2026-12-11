@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaishavery1977.github.io/kaishavery1977/sitemap.xml

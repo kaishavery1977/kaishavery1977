@@ -172,7 +172,7 @@ footer .heart{color:#ff7aa8}
 .intro-bar{position:absolute;left:50%;bottom:11vh;translate:-50% 0;width:min(380px,72vw);height:4px;background:#1f3a5f;border-radius:99px;overflow:hidden;z-index:7;
   animation:introUp .8s 1.8s both}
 .intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:99px;
-  animation:introFill 5.6s 1.8s cubic-bezier(.25,.7,.3,1) forwards}
+  transition:width .3s linear} /* width driven by JS from the intro clock (see tickTc) */
 .intro-skip{position:absolute;right:22px;bottom:calc(16px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:13px;font-family:inherit;cursor:pointer;border:1px solid var(--line);
   background:#0b1224aa;padding:10px 17px;border-radius:999px;min-height:40px;animation:introUp .8s 2.2s both;z-index:9}
 .intro-skip:hover{color:#fff;border-color:var(--cyan)}
@@ -232,7 +232,6 @@ body.intro-locked{overflow:hidden}
   background:linear-gradient(145deg,#5eeeff,#8b5cf6);font-size:26px;color:#081020;font-weight:900;box-shadow:0 16px 44px #8b5cf655}
 .cine-finalname{margin:20px 0 0;letter-spacing:.34em;font-size:13px;font-weight:800;color:var(--mut)}
 #intro.play .intro-bar{animation:introUp .8s 1.8s both}
-#intro.play .intro-bar i{animation:introFill 11.4s 1.9s cubic-bezier(.25,.7,.3,1) forwards}
 .intro-skip,.intro-hint{z-index:8}
 @media (max-width:640px){
   .cine-bar{height:0}
@@ -262,8 +261,11 @@ body.intro-locked{overflow:hidden}
   .mini{min-height:44px;display:inline-flex;align-items:center}
 }
 @media (max-width:640px){
-  .nav-in{flex-wrap:wrap;gap:8px}
-  .nav-links{margin-left:0}
+  .nav-in{flex-wrap:wrap;gap:4px 12px;padding:10px 16px}
+  .brand{margin-right:auto}
+  .sound-btn{margin-left:auto}
+  .nav-links{order:3;width:100%;margin-left:0;display:flex;justify-content:space-between}
+  .nav-links a{padding:10px 6px}
   .hero{padding-top:56px}
   .intro-skip{right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:44px;padding:12px 20px;font-size:14px}
   .intro-hint{left:16px;bottom:calc(26px + env(safe-area-inset-bottom,0px));font-size:12px}
@@ -274,7 +276,6 @@ body.intro-locked{overflow:hidden}
 #intro.short .cine-stage{animation-duration:10s}
 #intro.short.play .cine-bar{animation-duration:10s}
 #intro.short.play .act-logo,#intro.short.play .act-cards,#intro.short.play .act-final{animation-duration:10s}
-#intro.short.play .intro-bar i{animation-duration:8.2s}
 #intro.short .cine-card.c1{animation-delay:3.8s}
 #intro.short .cine-card.c2{animation-delay:4.05s}
 #intro.short .cine-card.c3{animation-delay:4.3s}
@@ -322,7 +323,7 @@ body.intro-locked{overflow:hidden}
   <div class="cine-bar top" aria-hidden="true"></div>
   <div class="cine-bar bottom" aria-hidden="true"></div>
   <div class="cine-timecode" aria-hidden="true"><b>●</b> <span id="cineTc">00:00</span></div>
-  <div class="intro-bar" aria-hidden="true"><i></i></div>
+  <div class="intro-bar" aria-hidden="true"><i id="introBarFill"></i></div>
   <div class="intro-hint" id="introHint">🔊 Tap anywhere for sound</div>
   <button type="button" class="intro-skip" id="introSkip" aria-label="Skip intro">Skip intro ›</button>
 </div>
@@ -335,8 +336,8 @@ body.intro-locked{overflow:hidden}
     <a class="brand" href="#top">KAIS<b>.</b>HAVERY</a>
     <div class="nav-links">
       <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
-      <button class="sound-btn" id="soundBtn" aria-pressed="true">🔊 Sound: On</button>
     </div>
+    <button class="sound-btn" id="soundBtn" aria-pressed="true">🔊 Sound: On</button>
   </div>
 </nav>
 
@@ -540,11 +541,15 @@ body.intro-locked{overflow:hidden}
     /* next frame: start CSS timeline (bars, acts, push-in, bar fill) */
     requestAnimationFrame(function(){ intro.classList.add("play"); });
     var tcEl = document.getElementById("cineTc");
+    var barFill = document.getElementById("introBarFill");
     var introStart = performance.now();
     (function tickTc(){
       if (!intro.parentNode || !tcEl) return;
-      var s = Math.floor((performance.now() - introStart) / 1000);
+      var elapsed = performance.now() - introStart;
+      var s = Math.floor(elapsed / 1000);
       tcEl.textContent = "00:" + (s < 10 ? "0" : "") + s;
+      /* Progress bar runs on this same clock, so it hits 100% exactly at dismiss */
+      if (barFill) barFill.style.width = Math.min(100, (elapsed / INTRO_MS) * 100) + "%";
       introTimers.push(setTimeout(tickTc, 250));
     })();
     var introDone = false;
@@ -740,7 +745,7 @@ body.intro-locked{overflow:hidden}
     el.addEventListener("click", function(){ sfx("click"); });
   });
   document.querySelectorAll(".card, .skill, .tl-item").forEach(function(el){
-    el.addEventListener("pointerenter", function(){ sfx("hover"); });
+    el.addEventListener("pointerenter", function(){ if (ctx) sfx("hover"); }); /* no ctx before first gesture: avoids AudioContext autoplay warnings */
   });
 })();
 </script>

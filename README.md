@@ -70,6 +70,8 @@ Desktop aquarium battle games in Python — **Pygame** (2D: procedural art/audio
   <a href="https://github.com/kaishavery1977/aqua-rivals-2d"><b>Aqua Rivals 2D →</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/kaishavery1977/aqua-rivals-3d"><b>Aqua Rivals 3D →</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/kaishavery1977/aqua-rivals-3d-2"><b>Aqua Rivals 3D 2.0 (Android) →</b></a>
 </p>
 
 ---

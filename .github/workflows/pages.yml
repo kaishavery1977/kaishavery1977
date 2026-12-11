@@ -1,13 +1,15 @@
 name: Pages
 
-# Publishes portfolio/ to GitHub Pages:
+# Publishes portfolio/ (V1) and portfolio-v2/ (V2 reel edition) to GitHub Pages:
 # https://kaishavery1977.github.io/kaishavery1977/
+# https://kaishavery1977.github.io/kaishavery1977/portfolio-v2/
 
 on:
   push:
     branches: [main]
     paths:
       - "portfolio/**"
+      - "portfolio-v2/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -31,8 +33,14 @@ jobs:
       # Pages is already enabled (build_type: workflow) via API, so no
       # enablement step is needed — the workflow token cannot create sites.
       - uses: actions/configure-pages@v5
+      - name: Assemble site (V1 at root, V2 at /portfolio-v2/)
+        run: |
+          mkdir -p _site
+          cp -r portfolio/. _site/
+          mkdir -p _site/portfolio-v2
+          cp -r portfolio-v2/. _site/portfolio-v2/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: portfolio
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -153,7 +153,9 @@ footer .heart{color:#ff7aa8}
   box-shadow:0 0 0 1px #ffffff2a,0 24px 80px #8b5cf677;animation:introPop 1.1s cubic-bezier(.2,1.4,.3,1) both}
 .intro-mark::after{content:"";position:absolute;inset:-22px;border-radius:44px;border:1px solid #2fe7ff33;animation:introRing 2.2s ease-out infinite}
 @keyframes introRing{from{transform:scale(.8);opacity:.9}to{transform:scale(1.35);opacity:0}}
-.intro-kicker{letter-spacing:.42em;font-size:12px;font-weight:800;color:var(--cyan);margin:0 0 14px;animation:introUp .9s .45s cubic-bezier(.2,.8,.2,1) both}
+.intro-kicker{display:flex;align-items:center;justify-content:center;gap:14px;font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase;margin:0 0 16px;animation:introUp .9s .45s cubic-bezier(.2,.8,.2,1) both}
+.intro-kicker::before,.intro-kicker::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
+.intro-kicker::after{background:linear-gradient(90deg,var(--cyan),transparent)}
 .intro-name{font-size:clamp(40px,8vw,84px);font-weight:900;line-height:1.02;margin:0;letter-spacing:.01em}
 .intro-name .w{display:inline-block;opacity:0;animation:introWord .9s cubic-bezier(.2,.8,.2,1) forwards}
 .intro-name .w1{animation-delay:.7s}.intro-name .w2{animation-delay:1.05s}
@@ -256,7 +258,7 @@ body.intro-locked{overflow:hidden}
   <div class="cine-stage" aria-hidden="true">
     <div class="cine-act act-logo">
       <div class="intro-mark">K</div>
-      <p class="intro-kicker">A S P I R I N G&nbsp;&nbsp;S O F T W A R E&nbsp;&nbsp;D E V E L O P E R</p>
+      <p class="intro-kicker">Aspiring Software Developer</p>
       <h1 class="cine-name"><span class="l" style="animation-delay:.85s">K</span><span class="l" style="animation-delay:.92s">A</span><span class="l" style="animation-delay:.99s">I</span><span class="l" style="animation-delay:1.06s">S</span><span class="l" style="animation-delay:1.13s">&nbsp;</span><span class="l grad" style="animation-delay:1.2s">H</span><span class="l grad" style="animation-delay:1.27s">A</span><span class="l grad" style="animation-delay:1.34s">V</span><span class="l grad" style="animation-delay:1.41s">E</span><span class="l grad" style="animation-delay:1.48s">R</span><span class="l grad" style="animation-delay:1.55s">Y</span></h1>
       <p class="intro-tag">I build playable products for web &amp; mobile.</p>
     </div>

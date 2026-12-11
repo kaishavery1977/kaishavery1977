@@ -542,13 +542,19 @@ body.intro-locked{overflow:hidden}
   var mailBtn = document.getElementById("mailBtn");
   if (mailBtn) {
     mailBtn.addEventListener("click", function(e){
-      var isTouch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
-      if (isTouch) return; /* let the OS chooser (Gmail/Outlook/Mail) handle it */
+      /* Mobile (coarse pointer): let the OS chooser (Gmail/Outlook/Mail)
+         handle the mailto natively. Desktop (fine pointer, incl. touchscreen
+         laptops): open Gmail compose in a NEW tab only — never navigate
+         this tab. NOTE: window.open(..., "noopener") returns null by design
+         in Chrome, so do NOT branch on its return value (that previously
+         caused a duplicate same-tab Gmail navigation). */
+      var isCoarse = window.matchMedia("(pointer: coarse)").matches;
+      if (isCoarse) return;
       e.preventDefault();
       sfx("click");
       var gmailUrl = document.getElementById("gmailBtn").href;
-      var w = window.open(gmailUrl, "_blank", "noopener");
-      if (!w) window.location.href = gmailUrl;
+      var w = window.open(gmailUrl, "_blank");
+      if (w) { try { w.opener = null; } catch (err) {} }
     });
   }
 

@@ -159,6 +159,8 @@ footer .heart{color:#ff7aa8}
 .intro-name .w1{animation-delay:.7s}.intro-name .w2{animation-delay:1.05s}
 .intro-name .grad{background:linear-gradient(92deg,var(--cyan),#9d7bff,var(--cyan));background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.intro-name .w2{animation-name:introWordGrad}
+@keyframes introWordGrad{from{transform:translateY(44px) scale(.92);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:blur(0)}}
 .intro-tag{margin:16px 0 0;color:var(--mut);font-size:clamp(15px,2.4vw,20px);animation:introUp .9s 1.5s cubic-bezier(.2,.8,.2,1) both}
 .intro-chips{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .intro-chips span{font-size:12px;font-weight:800;letter-spacing:.08em;color:#bcd7f5;border:1px solid var(--line);
@@ -196,7 +198,7 @@ body.intro-locked{overflow:hidden}
   <div class="intro-inner">
     <div class="intro-mark" aria-hidden="true">K</div>
     <p class="intro-kicker">A S P I R I N G&nbsp;&nbsp;S O F T W A R E&nbsp;&nbsp;D E V E L O P E R</p>
-    <h1 class="intro-name"><span class="w w1">KAIS</span> <span class="w w2 grad">HAVERY</span></h1>
+    <h1 class="intro-name"><span class="w w1">KAIS</span> <span class="w w2"><span class="grad">HAVERY</span></span></h1>
     <p class="intro-tag">I build playable products for web &amp; mobile.</p>
     <div class="intro-chips" aria-hidden="true">
       <span>FLUTTER · ANDROID · WEB</span><span>OPENGL GAME ENGINE</span><span>REAL-TIME SYNC</span><span>AI / VIBE CODING</span>

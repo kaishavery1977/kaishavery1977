@@ -125,7 +125,7 @@ section{margin-top:74px}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .skill{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;transition:.3s}
 .skill:hover{border-color:var(--cyan);transform:translateY(-4px)}
-.skill h4{margin:0 0 10px;font-size:16px;color:#fff}
+.skill h3{margin:0 0 10px;font-size:16px;color:#fff}
 .skill p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.6}
 
 /* timeline / certs */
@@ -133,7 +133,7 @@ section{margin-top:74px}
 .tl-item{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:.3s}
 .tl-item:hover{border-color:var(--violet);transform:translateX(6px)}
 .tl-item .when{color:var(--cyan);font-weight:800;font-size:13px;min-width:118px;padding-top:2px}
-.tl-item h4{margin:0 0 4px;font-size:16px}
+.tl-item h3{margin:0 0 4px;font-size:16px}
 .tl-item p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.55}
 
 /* contact */
@@ -267,6 +267,7 @@ body.intro-locked{overflow:hidden}
 
 /* --- mobile / touch hardening (coarse pointers + small screens) --- */
 @media (pointer: coarse){
+  .cine-grain{animation:none} /* static grain on touch devices: no full-screen repaint per frame */
   .nav-links a{min-height:44px;display:inline-flex;align-items:center;padding:10px 14px}
   .sound-btn{min-height:44px;padding:11px 16px}
   .brand{min-height:44px;display:inline-flex;align-items:center}
@@ -306,6 +307,22 @@ body.intro-locked{overflow:hidden}
 @keyframes cineLogoM{0%{opacity:0;transform:scale(1.05);filter:blur(8px)}7%{opacity:1;transform:none;filter:none}32%{opacity:1;filter:none}38%{opacity:0;transform:translateY(-34px) scale(.95);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
 @keyframes cineCardsM{0%,34%{opacity:0;transform:translateY(52px) scale(.96);filter:blur(8px)}42%{opacity:1;transform:none;filter:none}62%{opacity:1;filter:none}68%{opacity:0;transform:translateY(-40px) scale(.96);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
 @keyframes cineFinalM{0%,58%{opacity:0;transform:scale(1.06);filter:blur(9px)}66%{opacity:1;transform:none;filter:none}100%{opacity:1}}
+/* Short viewports (landscape phones, small windows): shrink intro acts so nothing crops/squashes */
+@media (max-height:520px){
+  .cine-act{padding:5vh 16px}
+  .intro-mark{width:54px;height:54px;font-size:27px;margin-bottom:12px;border-radius:17px;flex:none}
+  .intro-mark::after{inset:-12px;border-radius:26px}
+  .intro-kicker{font-size:11px;margin:0 0 8px}
+  .cine-name{font-size:clamp(28px,6vw,46px)}
+  .intro-tag{font-size:14px;margin:8px 0 0}
+  .cine-big{font-size:clamp(24px,5.4vw,42px);line-height:1.08}
+  .cine-smallmark{width:38px;height:38px;font-size:19px;margin-bottom:10px;flex:none}
+  .cine-finalname{margin:10px 0 0;font-size:11px}
+  .cine-cards-head{margin:0 0 10px}
+  .cine-card img{height:clamp(52px,15vh,88px)}
+  .cine-card{flex:none}
+  .intro-bar{bottom:calc(5vh + 30px)}
+}
 </style>
 </head>
 <body>
@@ -318,7 +335,7 @@ body.intro-locked{overflow:hidden}
     <div class="cine-act act-logo">
       <div class="intro-mark">K</div>
       <p class="intro-kicker">Aspiring Software Developer</p>
-      <h1 class="cine-name"><span class="l" style="animation-delay:.85s">K</span><span class="l" style="animation-delay:.92s">A</span><span class="l" style="animation-delay:.99s">I</span><span class="l" style="animation-delay:1.06s">S</span><span class="l" style="animation-delay:1.13s">&nbsp;</span><span class="l" style="animation-delay:1.2s"><span class="grad grad-in">H</span></span><span class="l" style="animation-delay:1.27s"><span class="grad grad-in">A</span></span><span class="l" style="animation-delay:1.34s"><span class="grad grad-in">V</span></span><span class="l" style="animation-delay:1.41s"><span class="grad grad-in">E</span></span><span class="l" style="animation-delay:1.48s"><span class="grad grad-in">R</span></span><span class="l" style="animation-delay:1.55s"><span class="grad grad-in">Y</span></span></h1>
+      <p class="cine-name"><span class="l" style="animation-delay:.85s">K</span><span class="l" style="animation-delay:.92s">A</span><span class="l" style="animation-delay:.99s">I</span><span class="l" style="animation-delay:1.06s">S</span><span class="l" style="animation-delay:1.13s">&nbsp;</span><span class="l" style="animation-delay:1.2s"><span class="grad grad-in">H</span></span><span class="l" style="animation-delay:1.27s"><span class="grad grad-in">A</span></span><span class="l" style="animation-delay:1.34s"><span class="grad grad-in">V</span></span><span class="l" style="animation-delay:1.41s"><span class="grad grad-in">E</span></span><span class="l" style="animation-delay:1.48s"><span class="grad grad-in">R</span></span><span class="l" style="animation-delay:1.55s"><span class="grad grad-in">Y</span></span></p>
       <p class="intro-tag">I build real-world products for web &amp; mobile.</p>
     </div>
     <div class="cine-act act-cards">
@@ -358,7 +375,7 @@ body.intro-locked{overflow:hidden}
   </div>
 </nav>
 
-<div class="wrap" id="top">
+<main class="wrap" id="top">
 
   <header class="hero">
     <span class="eyebrow reveal">OPEN TO INTERNSHIPS · KALYAN, INDIA</span>
@@ -413,7 +430,7 @@ body.intro-locked{overflow:hidden}
       </article>
 
       <article class="card reveal">
-        <div class="thumb"><img src="assets/aqua3d-game.jpg" alt="Aqua Rivals 3D split-screen gameplay" loading="lazy"></div>
+        <div class="thumb"><video muted loop playsinline preload="none" poster="assets/aqua3d-game.jpg" src="assets/demo-aqua3d.mp4" aria-label="Aqua Rivals 3D screenshot tour video"></video><span class="demo-badge">▣ TOUR</span></div>
         <div class="body">
           <span class="tag">DESKTOP · PANDA3D</span>
           <h3>Aqua Rivals 3D</h3>
@@ -445,23 +462,23 @@ body.intro-locked{overflow:hidden}
   <section id="skills">
     <div class="sec-head reveal"><h2>Technical Skills</h2><div class="bar"></div></div>
     <div class="skills">
-      <div class="skill reveal"><h4>💻 Languages</h4><p>Dart · Java · Python · HTML · SQL</p></div>
-      <div class="skill reveal"><h4>📱 Mobile &amp; Games</h4><p>Flutter · Android SDK · OpenGL ES / GLSL · Panda3D · Pygame · custom engines</p></div>
-      <div class="skill reveal"><h4>☁️ Cloud &amp; Backend</h4><p>Firebase · Firestore · Supabase · REST APIs · real-time sync · offline-first storage</p></div>
-      <div class="skill reveal"><h4>🧪 Quality &amp; Tools</h4><p>Git &amp; GitHub · GitHub Actions · CodeQL · Gitleaks · Lighthouse CI · unit/widget testing</p></div>
-      <div class="skill reveal"><h4>🤖 AI-Assisted Dev</h4><p>Vibe coding workflows · Generative AI tools · rapid prototyping with tests &amp; CI guardrails</p></div>
-      <div class="skill reveal"><h4>🧭 Strengths</h4><p>Team collaboration · adaptive learning · technical communication · proactive execution</p></div>
+      <div class="skill reveal"><h3>💻 Languages</h3><p>Dart · Java · Python · HTML · SQL</p></div>
+      <div class="skill reveal"><h3>📱 Mobile &amp; Games</h3><p>Flutter · Android SDK · OpenGL ES / GLSL · Panda3D · Pygame · custom engines</p></div>
+      <div class="skill reveal"><h3>☁️ Cloud &amp; Backend</h3><p>Firebase · Firestore · Supabase · REST APIs · real-time sync · offline-first storage</p></div>
+      <div class="skill reveal"><h3>🧪 Quality &amp; Tools</h3><p>Git &amp; GitHub · GitHub Actions · CodeQL · Gitleaks · Lighthouse CI · unit/widget testing</p></div>
+      <div class="skill reveal"><h3>🤖 AI-Assisted Dev</h3><p>Vibe coding workflows · Generative AI tools · rapid prototyping with tests &amp; CI guardrails</p></div>
+      <div class="skill reveal"><h3>🧭 Strengths</h3><p>Team collaboration · adaptive learning · technical communication · proactive execution</p></div>
     </div>
   </section>
 
   <section id="journey">
     <div class="sec-head reveal"><h2>Education &amp; Certifications</h2><div class="bar"></div></div>
     <div class="tl">
-      <div class="tl-item reveal"><div class="when">2026 — Now</div><div><h4>BSc Computer Science (Second Year)</h4><p>Smt. Chandibai Himathmal Mansukhani College, Kalyan, Maharashtra.</p></div></div>
-      <div class="tl-item reveal"><div class="when">Oct 2026</div><div><h4>Qiskit Fall Fest 2026 — IBM Quantum</h4><p>Participation certificate for the official IBM Quantum event.</p></div></div>
-      <div class="tl-item reveal"><div class="when">Mar 2026</div><div><h4>AI Tools &amp; ChatGPT Workshop — Be10x</h4><p>AI presentations, data analysis, coding and debugging workflows.</p></div></div>
-      <div class="tl-item reveal"><div class="when">Jun 2026</div><div><h4>Deloitte Job Simulations — Forage</h4><p>Cyber security and Data Analytics (incl. forensic technology) practical-task certificates.</p></div></div>
-      <div class="tl-item reveal"><div class="when">2021 – 2022</div><div><h4>Introduction to AI — Procoders SUPER CODERS</h4><p>Foundational artificial intelligence program (Sep 2021 – Feb 2022).</p></div></div>
+      <div class="tl-item reveal"><div class="when">2026 — Now</div><div><h3>BSc Computer Science (Second Year)</h3><p>Smt. Chandibai Himathmal Mansukhani College, Kalyan, Maharashtra.</p></div></div>
+      <div class="tl-item reveal"><div class="when">Oct 2026</div><div><h3>Qiskit Fall Fest 2026 — IBM Quantum</h3><p>Participation certificate for the official IBM Quantum event.</p></div></div>
+      <div class="tl-item reveal"><div class="when">Mar 2026</div><div><h3>AI Tools &amp; ChatGPT Workshop — Be10x</h3><p>AI presentations, data analysis, coding and debugging workflows.</p></div></div>
+      <div class="tl-item reveal"><div class="when">Jun 2026</div><div><h3>Deloitte Job Simulations — Forage</h3><p>Cyber security and Data Analytics (incl. forensic technology) practical-task certificates.</p></div></div>
+      <div class="tl-item reveal"><div class="when">2021 – 2022</div><div><h3>Introduction to AI — Procoders SUPER CODERS</h3><p>Foundational artificial intelligence program (Sep 2021 – Feb 2022).</p></div></div>
     </div>
   </section>
 
@@ -485,7 +502,7 @@ body.intro-locked{overflow:hidden}
   </section>
 
   <footer>Crafted with pride by <b>Kais Havery</b> · © 2026 · <span class="heart">♥</span> Built as a single static page — no tracking.<br><button type="button" class="replay-link" id="replayIntro">↺ Replay intro</button></footer>
-</div>
+</main>
 
 <script>
 (function(){
@@ -521,7 +538,7 @@ body.intro-locked{overflow:hidden}
     sizeCanvas();
     window.addEventListener("resize", sizeCanvas);
     var parts = [];
-    for (var i = 0; i < 110; i++) {
+    for (var i = 0; i < (isCoarse ? 55 : 110); i++) { /* fewer particles on touch devices: main-thread budget */
       parts.push({
         x: Math.random(), y: Math.random(),
         vx: (Math.random() - 0.5) * 0.0004,
@@ -543,22 +560,22 @@ body.intro-locked{overflow:hidden}
         if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
         if (p.x < -0.02) p.x = 1.02; else if (p.x > 1.02) p.x = -0.02;
         var tw = 0.65 + 0.35 * Math.sin(elapsed * 2 + p.ph);
+        /* halo + core instead of shadowBlur (very expensive per-particle raster) */
+        cx.beginPath();
+        cx.arc(p.x * w, p.y * h, p.r * 2.4, 0, Math.PI * 2);
+        cx.fillStyle = "rgba(" + p.hue + "," + (p.a * tw * 0.16).toFixed(3) + ")";
+        cx.fill();
         cx.beginPath();
         cx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
         cx.fillStyle = "rgba(" + p.hue + "," + (p.a * tw).toFixed(3) + ")";
-        cx.shadowColor = "rgba(" + p.hue + ",0.8)"; cx.shadowBlur = 8;
-        cx.fill(); cx.shadowBlur = 0;
+        cx.fill();
       });
       introRaf = requestAnimationFrame(frame);
     }
     introRaf = requestAnimationFrame(frame);
   }
-  /* Film plays once per browser session; reloads/returns skip straight to content.
-     The footer "Replay intro" link clears the flag. */
-  var introSeen = false;
-  try { introSeen = sessionStorage.getItem("kh_intro_seen") === "1"; } catch (seErr) {}
-  if (intro && !reduced && !hasAnchor && !introSeen) {
-    try { sessionStorage.setItem("kh_intro_seen", "1"); } catch (seErr) {}
+  /* Film plays on every load/refresh (deep links + reduced-motion bypass it). */
+  if (intro && !reduced && !hasAnchor) {
     document.body.classList.add("intro-locked");
     runIntroParticles();
     if (isCoarse) intro.classList.add("short");
@@ -665,10 +682,9 @@ body.intro-locked{overflow:hidden}
     } else fallback();
   });
 
-  /* --- replay intro (footer): clear the once-per-session flag and reload --- */
+  /* --- replay intro (footer): reload from the top so the film plays again --- */
   var replayBtn = document.getElementById("replayIntro");
   if (replayBtn) replayBtn.addEventListener("click", function(){
-    try { sessionStorage.removeItem("kh_intro_seen"); } catch (seErr) {}
     window.location.hash = "";
     window.location.reload();
   });

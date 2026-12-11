@@ -129,6 +129,9 @@ section{margin-top:74px}
 .contact{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:52px 24px}
 .contact h2{margin:0 0 10px;font-size:clamp(28px,4.5vw,42px)}
 .contact p{color:var(--mut);max-width:560px;margin:0 auto 26px;line-height:1.6}
+.contact-actions{display:flex;flex-direction:column;align-items:center;gap:14px}
+.contact-actions .cta{margin-top:0}
+.contact-note{margin:0!important;max-width:640px!important;font-size:13px;color:var(--mut);text-align:center}
 footer{text-align:center;color:#5f7ca3;font-size:13px;margin-top:44px}
 footer .heart{color:#ff7aa8}
 
@@ -301,11 +304,13 @@ body.intro-locked{overflow:hidden}
     <div class="contact reveal">
       <h2>Let’s build something together</h2>
       <p>Open to internships in software, web, Android, AI-assisted development, and automation. The fastest way to reach me is email or LinkedIn.</p>
-      <div class="cta" style="margin-top:8px">
-        <a class="btn btn-primary sfx" id="mailBtn" href="mailto:kaishavery1977@gmail.com?subject=Internship%20%2F%20Project%20Enquiry%20for%20Kais%20Havery&amp;body=Hi%20Kais%2C%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity%20with%20you.%0A%0AOpportunity%20%2F%20role%3A%0A%0AProject%20details%3A%0A%0ATimeline%20%2F%20duration%3A%0A%0APlease%20let%20me%20know%20a%20convenient%20time%20to%20talk.%0A%0ARegards%2C%0A%5BYour%20Name%5D%0A%5BYour%20Organisation%5D">✉️ kaishavery1977@gmail.com</a>
-        <p style="width:100%;margin:2px 0 0;color:var(--mut);font-size:13px">Opens your default mail app with a ready-to-send enquiry — just add your details and hit Send.</p>
-        <a class="btn btn-ghost sfx" href="https://www.linkedin.com/in/kais-havery" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn btn-ghost sfx" href="https://github.com/kaishavery1977" target="_blank" rel="noopener">GitHub ↗</a>
+      <div class="contact-actions">
+        <div class="cta" style="margin-top:8px">
+          <a class="btn btn-primary sfx" id="mailBtn" href="mailto:kaishavery1977@gmail.com?subject=Internship%20%2F%20Project%20Enquiry%20for%20Kais%20Havery&amp;body=Hi%20Kais%2C%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity%20with%20you.%0A%0AOpportunity%20%2F%20role%3A%0A%0AProject%20details%3A%0A%0ATimeline%20%2F%20duration%3A%0A%0APlease%20let%20me%20know%20a%20convenient%20time%20to%20talk.%0A%0ARegards%2C%0A%5BYour%20Name%5D%0A%5BYour%20Organisation%5D">✉️ kaishavery1977@gmail.com</a>
+          <a class="btn btn-ghost sfx" href="https://www.linkedin.com/in/kais-havery" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn-ghost sfx" href="https://github.com/kaishavery1977" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <p class="contact-note">Opens your default mail app with a ready-to-send enquiry — just add your details and hit Send.</p>
       </div>
     </div>
   </section>

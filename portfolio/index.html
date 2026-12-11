@@ -15,6 +15,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kais Havery — Portfolio">
 <meta name="twitter:description" content="ArtVault · Tic Tac Toe 3D · Aqua Rivals — live demos inside.">
+<link rel="canonical" href="https://kaishavery1977.github.io/kaishavery1977/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Kais Havery","url":"https://kaishavery1977.github.io/kaishavery1977/","email":"mailto:kaishavery1977@gmail.com","jobTitle":"Aspiring Software Developer","address":{"@type":"PostalAddress","addressLocality":"Kalyan","addressCountry":"IN"},"sameAs":["https://github.com/kaishavery1977","https://www.linkedin.com/in/kais-havery"],"knowsAbout":["Flutter","Android","Java","Python","OpenGL ES","Firebase","Supabase","Game Development"]}
+</script>
 <meta name="twitter:image" content="https://kaishavery1977.github.io/kaishavery1977/assets/og-cover.png">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <style>
@@ -46,13 +50,14 @@ a{color:var(--cyan)}
 .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 20px 70px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:#05070fb8;border-bottom:1px solid #1f3a5f66}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:#05070fb8;border-bottom:1px solid #1f3a5f66;transition:transform .32s ease}
 .nav-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
 .brand{font-weight:800;letter-spacing:.02em;color:var(--txt);text-decoration:none}
 .brand b{color:var(--cyan)}
 .nav-links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .nav-links a{color:var(--mut);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;transition:.25s}
 .nav-links a:hover{color:#fff;background:#1f3a5f88}
+.nav-links a.active{color:#fff;background:#1f3a5f80;box-shadow:inset 0 0 0 1px var(--line)}
 .sound-btn{border:1px solid var(--line);background:#0b1224;color:var(--cyan);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit}
 .sound-btn:hover{border-color:var(--cyan)}
 
@@ -94,9 +99,11 @@ section{margin-top:74px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
   transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;position:relative}
 .card:hover{transform:translateY(-8px);border-color:var(--cyan);box-shadow:0 24px 60px #00000088,0 0 0 1px #2fe7ff33}
-.card .thumb{height:230px;overflow:hidden;background:#081020}
-.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card .thumb{height:230px;overflow:hidden;background:#081020;position:relative}
+.card .thumb img,.card .thumb video{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}
+.card .thumb img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card:hover .thumb img{transform:scale(1.07)}
+.demo-badge{position:absolute;right:10px;bottom:10px;background:#000000a6;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px;pointer-events:none}
 .card .body{padding:22px 22px 24px}
 .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--violet);border:1px solid #8b5cf666;
   padding:4px 10px;border-radius:999px;margin-bottom:10px}
@@ -267,6 +274,7 @@ body.intro-locked{overflow:hidden}
 @media (max-width:640px){
   html{scroll-padding-top:122px} /* two-row sticky nav is taller on mobile */
   .nav-in{flex-wrap:wrap;gap:4px 12px;padding:10px 16px}
+  body.nav-hidden nav{transform:translateY(-105%)} /* JS tucks the sticky nav away while scrolling down */
   .brand{margin-right:auto}
   .sound-btn{margin-left:auto}
   .nav-links{order:3;width:100%;margin-left:0;display:flex;justify-content:space-between}
@@ -372,7 +380,7 @@ body.intro-locked{overflow:hidden}
     <div class="grid">
 
       <article class="card reveal">
-        <div class="thumb"><img src="assets/artvault-onboarding.jpg" alt="ArtVault onboarding — Curate Your Collection" loading="lazy"></div>
+        <div class="thumb"><img src="assets/demo-artvault.gif" alt="ArtVault demo — curating your collection" loading="lazy"><span class="demo-badge">▶ DEMO</span></div>
         <div class="body">
           <span class="tag">FLUTTER · WEB + ANDROID</span>
           <h3>ArtVault — Private Gallery</h3>
@@ -387,7 +395,7 @@ body.intro-locked{overflow:hidden}
       </article>
 
       <article class="card reveal">
-        <div class="thumb"><img src="assets/tictactoe-game.jpg" alt="Tic Tac Toe 3D neon board gameplay" loading="lazy"></div>
+        <div class="thumb"><img src="assets/demo-tictactoe.gif" alt="Tic Tac Toe 3D gameplay demo" loading="lazy"><span class="demo-badge">▶ DEMO</span></div>
         <div class="body">
           <span class="tag">ANDROID · OPENGL ES 3.0</span>
           <h3>Tic Tac Toe 3D — Neon Future</h3>
@@ -415,7 +423,7 @@ body.intro-locked{overflow:hidden}
       </article>
 
       <article class="card reveal">
-        <div class="thumb"><img src="assets/aqua2d-game.jpg" alt="Aqua Rivals 2D gameplay — feed fish demo" loading="lazy"></div>
+        <div class="thumb"><video muted loop playsinline preload="none" poster="assets/aqua2d-game.jpg" src="assets/demo-aqua2d.mp4" aria-label="Aqua Rivals 2D demo video"></video><span class="demo-badge">▶ DEMO</span></div>
         <div class="body">
           <span class="tag">DESKTOP · PYGAME</span>
           <h3>Aqua Rivals 2D</h3>
@@ -465,6 +473,7 @@ body.intro-locked{overflow:hidden}
           <a class="btn btn-ghost sfx" href="https://www.linkedin.com/in/kais-havery" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a class="btn btn-ghost sfx" href="https://github.com/kaishavery1977" target="_blank" rel="noopener">GitHub ↗</a>
           <a class="btn btn-ghost sfx" href="assets/Kais_Havery_Resume_ATS.pdf" download="Kais_Havery_Resume.pdf">⬇ Resume (PDF)</a>
+          <a class="btn btn-ghost sfx" href="assets/Kais_Havery_Resume_ATS.pdf" target="_blank" rel="noopener">👁 View resume</a>
           <a class="btn btn-ghost sfx" href="assets/Kais_Havery_Resume_ATS.docx" download="Kais_Havery_Resume.docx">⬇ Resume (DOCX)</a>
         </div>
         <p class="contact-note">Opens a ready-to-send enquiry in your mail app (mobile asks which app you prefer) — just add your details and hit Send. On desktop it opens Gmail compose directly. <a id="gmailBtn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kaishavery1977@gmail.com&amp;su=Internship%20%2F%20Project%20Enquiry%20for%20Kais%20Havery&amp;body=Hi%20Kais%2C%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity%20with%20you.%0A%0AOpportunity%20%2F%20role%3A%0A%0AProject%20details%3A%0A%0ATimeline%20%2F%20duration%3A%0A%0APlease%20let%20me%20know%20a%20convenient%20time%20to%20talk.%0A%0ARegards%2C%0A%5BYour%20Name%5D%0A%5BYour%20Organisation%5D">Open in Gmail ↗</a></p>
@@ -681,6 +690,43 @@ body.intro-locked{overflow:hidden}
   } else {
     items.forEach(function(el){ el.classList.add("in"); });
   }
+
+  /* --- active nav link follows the section in view --- */
+  var navLinks = document.querySelectorAll(".nav-links a");
+  if ("IntersectionObserver" in window && navLinks.length) {
+    var secIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, {rootMargin: "-38% 0px -55% 0px"});
+    ["projects", "skills", "journey", "contact"].forEach(function(id){
+      var s = document.getElementById(id); if (s) secIo.observe(s);
+    });
+  }
+
+  /* --- card demo videos: play (muted, inline) only while on screen --- */
+  if (!reduced && "IntersectionObserver" in window) {
+    var vids = document.querySelectorAll(".thumb video");
+    if (vids.length) {
+      var vio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) { var p = en.target.play(); if (p && p.catch) p.catch(function(){}); }
+          else en.target.pause();
+        });
+      }, {threshold: 0.35});
+      vids.forEach(function(v){ vio.observe(v); });
+    }
+  }
+
+  /* --- tuck the sticky nav away while scrolling down (mobile CSS hides it) --- */
+  var lastY = window.scrollY;
+  window.addEventListener("scroll", function(){
+    var y = window.scrollY;
+    if (y > lastY + 8 && y > 160) document.body.classList.add("nav-hidden");
+    else if (y < lastY - 8 || y < 160) document.body.classList.remove("nav-hidden");
+    lastY = y;
+  }, {passive: true});
 
   /* --- animated counters --- */
   function animateCount(el){

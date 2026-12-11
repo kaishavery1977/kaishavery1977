@@ -24,12 +24,13 @@
   --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:74px} /* anchor jumps clear the sticky nav */
 body{margin:0;font-family:var(--font);color:var(--txt);background:
   radial-gradient(1100px 620px at 85% -10%,#2a1660aa,transparent 60%),
   radial-gradient(900px 700px at -10% 105%,#07304aaa,transparent 60%),
   linear-gradient(180deg,#05070f,#070b18 40%,#05070f);min-height:100vh;overflow-x:hidden}
 a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 ::selection{background:var(--violet);color:#fff}
 
 /* ambient floating orbs */
@@ -133,6 +134,8 @@ section{margin-top:74px}
 .contact-actions .cta{margin-top:0}
 .contact-note{margin:0!important;max-width:640px!important;font-size:13px;color:var(--mut);text-align:center}
 footer{text-align:center;color:#5f7ca3;font-size:13px;margin-top:44px}
+.replay-link{background:none;border:none;color:var(--cyan);font:inherit;cursor:pointer;padding:6px 8px;text-decoration:underline;text-underline-offset:3px}
+.replay-link:hover{color:#fff}
 footer .heart{color:#ff7aa8}
 
 /* --- cinematic intro (8s, skippable, sound on first interaction) --- */
@@ -262,6 +265,7 @@ body.intro-locked{overflow:hidden}
   .mini{min-height:44px;display:inline-flex;align-items:center}
 }
 @media (max-width:640px){
+  html{scroll-padding-top:122px} /* two-row sticky nav is taller on mobile */
   .nav-in{flex-wrap:wrap;gap:4px 12px;padding:10px 16px}
   .brand{margin-right:auto}
   .sound-btn{margin-left:auto}
@@ -457,6 +461,7 @@ body.intro-locked{overflow:hidden}
       <div class="contact-actions">
         <div class="cta" style="margin-top:8px">
           <a class="btn btn-primary sfx" id="mailBtn" href="mailto:kaishavery1977@gmail.com?subject=Internship%20%2F%20Project%20Enquiry%20for%20Kais%20Havery&amp;body=Hi%20Kais%2C%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity%20with%20you.%0A%0AOpportunity%20%2F%20role%3A%0A%0AProject%20details%3A%0A%0ATimeline%20%2F%20duration%3A%0A%0APlease%20let%20me%20know%20a%20convenient%20time%20to%20talk.%0A%0ARegards%2C%0A%5BYour%20Name%5D%0A%5BYour%20Organisation%5D">✉️ kaishavery1977@gmail.com</a>
+          <button type="button" class="btn btn-ghost sfx" id="copyMail">⧉ Copy email</button>
           <a class="btn btn-ghost sfx" href="https://www.linkedin.com/in/kais-havery" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a class="btn btn-ghost sfx" href="https://github.com/kaishavery1977" target="_blank" rel="noopener">GitHub ↗</a>
           <a class="btn btn-ghost sfx" href="assets/Kais_Havery_Resume_ATS.pdf" download="Kais_Havery_Resume.pdf">⬇ Resume (PDF)</a>
@@ -467,7 +472,7 @@ body.intro-locked{overflow:hidden}
     </div>
   </section>
 
-  <footer>Crafted with pride by <b>Kais Havery</b> · © 2026 · <span class="heart">♥</span> Built as a single static page — no tracking.</footer>
+  <footer>Crafted with pride by <b>Kais Havery</b> · © 2026 · <span class="heart">♥</span> Built as a single static page — no tracking.<br><button type="button" class="replay-link" id="replayIntro">↺ Replay intro</button></footer>
 </div>
 
 <script>
@@ -536,7 +541,12 @@ body.intro-locked{overflow:hidden}
     }
     introRaf = requestAnimationFrame(frame);
   }
-  if (intro && !reduced && !hasAnchor) {
+  /* Film plays once per browser session; reloads/returns skip straight to content.
+     The footer "Replay intro" link clears the flag. */
+  var introSeen = false;
+  try { introSeen = sessionStorage.getItem("kh_intro_seen") === "1"; } catch (seErr) {}
+  if (intro && !reduced && !hasAnchor && !introSeen) {
+    try { sessionStorage.setItem("kh_intro_seen", "1"); } catch (seErr) {}
     document.body.classList.add("intro-locked");
     runIntroParticles();
     if (isCoarse) intro.classList.add("short");
@@ -620,6 +630,36 @@ body.intro-locked{overflow:hidden}
       if (w) { try { w.opener = null; } catch (err) {} }
     });
   }
+
+  /* --- copy email button --- */
+  var copyBtn = document.getElementById("copyMail");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    var email = "kaishavery1977@gmail.com";
+    var done = function(){
+      var old = copyBtn.textContent;
+      copyBtn.textContent = "✓ Copied!";
+      sfx("click");
+      setTimeout(function(){ copyBtn.textContent = old; }, 1800);
+    };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = email; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(ta); done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, fallback);
+    } else fallback();
+  });
+
+  /* --- replay intro (footer): clear the once-per-session flag and reload --- */
+  var replayBtn = document.getElementById("replayIntro");
+  if (replayBtn) replayBtn.addEventListener("click", function(){
+    try { sessionStorage.removeItem("kh_intro_seen"); } catch (seErr) {}
+    window.location.hash = "";
+    window.location.reload();
+  });
 
   /* --- cursor glow (desktop only) --- */
   var glow = document.getElementById("glow");

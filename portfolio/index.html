@@ -203,8 +203,8 @@ body.intro-locked{overflow:hidden}
 #intro.play .act-logo{animation:cineLogo 14s cubic-bezier(.4,.05,.25,1) forwards}
 #intro.play .act-cards{animation:cineCards 14s cubic-bezier(.4,.05,.25,1) forwards}
 #intro.play .act-final{animation:cineFinal 14s cubic-bezier(.4,.05,.25,1) forwards}
-@keyframes cineLogo{0%{opacity:0;transform:scale(1.05);filter:blur(8px)}6%{opacity:1;transform:none;filter:none}32%{opacity:1}37%{opacity:0;transform:translateY(-34px) scale(.95);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
-@keyframes cineCards{0%,34%{opacity:0;transform:translateY(52px) scale(.96);filter:blur(8px)}43%{opacity:1;transform:none;filter:none}64%{opacity:1}70%{opacity:0;transform:translateY(-40px) scale(.96);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
+@keyframes cineLogo{0%{opacity:0;transform:scale(1.05);filter:blur(8px)}6%{opacity:1;transform:none;filter:none}32%{opacity:1;filter:none}37%{opacity:0;transform:translateY(-34px) scale(.95);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
+@keyframes cineCards{0%,34%{opacity:0;transform:translateY(52px) scale(.96);filter:blur(8px)}43%{opacity:1;transform:none;filter:none}64%{opacity:1;filter:none}70%{opacity:0;transform:translateY(-40px) scale(.96);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
 @keyframes cineFinal{0%,66%{opacity:0;transform:scale(1.06);filter:blur(9px)}76%{opacity:1;transform:none;filter:none}100%{opacity:1}}
 .act-logo .intro-mark{margin-bottom:24px}
 .cine-name{font-size:clamp(38px,8vw,84px);font-weight:900;line-height:1.04;margin:0;letter-spacing:.01em}
@@ -276,9 +276,9 @@ body.intro-locked{overflow:hidden}
 #intro.short .cine-stage{animation-duration:10s}
 #intro.short.play .cine-bar{animation-duration:10s}
 #intro.short.play .act-logo,#intro.short.play .act-cards,#intro.short.play .act-final{animation-duration:10s}
-#intro.short .cine-card.c1{animation-delay:3.8s}
-#intro.short .cine-card.c2{animation-delay:4.05s}
-#intro.short .cine-card.c3{animation-delay:4.3s}
+#intro.short .cine-card.c1{animation-delay:3.7s}
+#intro.short .cine-card.c2{animation-delay:3.9s}
+#intro.short .cine-card.c3{animation-delay:4.1s}
 /* Scale the final-act word delays into the 10s cut (desktop --d values are
    9.6–10.8s, which would fall AFTER the mobile dismiss at 10s) */
 #intro.short .cine-big .wd{animation-delay:calc(var(--d,0s) * 0.714)}
@@ -286,8 +286,8 @@ body.intro-locked{overflow:hidden}
 #intro.short.play .act-logo{animation-name:cineLogoM}
 #intro.short.play .act-cards{animation-name:cineCardsM}
 #intro.short.play .act-final{animation-name:cineFinalM}
-@keyframes cineLogoM{0%{opacity:0;transform:scale(1.05);filter:blur(8px)}7%{opacity:1;transform:none;filter:none}30%{opacity:1}36%{opacity:0;transform:translateY(-34px) scale(.95);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
-@keyframes cineCardsM{0%,32%{opacity:0;transform:translateY(52px) scale(.96);filter:blur(8px)}41%{opacity:1;transform:none;filter:none}62%{opacity:1}68%{opacity:0;transform:translateY(-40px) scale(.96);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
+@keyframes cineLogoM{0%{opacity:0;transform:scale(1.05);filter:blur(8px)}7%{opacity:1;transform:none;filter:none}32%{opacity:1;filter:none}38%{opacity:0;transform:translateY(-34px) scale(.95);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
+@keyframes cineCardsM{0%,34%{opacity:0;transform:translateY(52px) scale(.96);filter:blur(8px)}42%{opacity:1;transform:none;filter:none}60%{opacity:1;filter:none}66%{opacity:0;transform:translateY(-40px) scale(.96);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
 @keyframes cineFinalM{0%,64%{opacity:0;transform:scale(1.06);filter:blur(9px)}73%{opacity:1;transform:none;filter:none}100%{opacity:1}}
 </style>
 </head>

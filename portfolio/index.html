@@ -169,7 +169,7 @@ footer .heart{color:#ff7aa8}
   background:#0b1224aa;padding:7px 13px;border-radius:999px;opacity:0;animation:introUp .7s cubic-bezier(.2,.8,.2,1) forwards}
 .intro-chips span:nth-child(1){animation-delay:2.0s}.intro-chips span:nth-child(2){animation-delay:2.25s}
 .intro-chips span:nth-child(3){animation-delay:2.5s}.intro-chips span:nth-child(4){animation-delay:2.75s}
-.intro-bar{width:min(380px,72vw);height:4px;margin:34px auto 0;background:#1f3a5f;border-radius:99px;overflow:hidden;
+.intro-bar{position:absolute;left:50%;bottom:11vh;transform:translateX(-50%);width:min(380px,72vw);height:4px;background:#1f3a5f;border-radius:99px;overflow:hidden;z-index:7;
   animation:introUp .8s 1.8s both}
 .intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:99px;
   animation:introFill 5.6s 1.8s cubic-bezier(.25,.7,.3,1) forwards}
@@ -202,14 +202,15 @@ body.intro-locked{overflow:hidden}
 #intro.play .act-logo{animation:cineLogo 8.8s cubic-bezier(.4,.05,.25,1) forwards}
 #intro.play .act-cards{animation:cineCards 8.8s cubic-bezier(.4,.05,.25,1) forwards}
 #intro.play .act-final{animation:cineFinal 8.8s cubic-bezier(.4,.05,.25,1) forwards}
-@keyframes cineLogo{0%{opacity:0;transform:scale(1.05);filter:blur(8px)}8%{opacity:1;transform:none;filter:none}56%{opacity:1}66%{opacity:0;transform:translateY(-34px) scale(.95);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
-@keyframes cineCards{0%,25%{opacity:0;transform:translateY(52px) scale(.96);filter:blur(8px)}36%{opacity:1;transform:none;filter:none}64%{opacity:1}74%{opacity:0;transform:translateY(-40px) scale(.96);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
-@keyframes cineFinal{0%,58%{opacity:0;transform:scale(1.06);filter:blur(9px)}70%{opacity:1;transform:none;filter:none}100%{opacity:1}}
+@keyframes cineLogo{0%{opacity:0;transform:scale(1.05);filter:blur(8px)}8%{opacity:1;transform:none;filter:none}24%{opacity:1}31%{opacity:0;transform:translateY(-34px) scale(.95);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
+@keyframes cineCards{0%,28%{opacity:0;transform:translateY(52px) scale(.96);filter:blur(8px)}37%{opacity:1;transform:none;filter:none}60%{opacity:1}68%{opacity:0;transform:translateY(-40px) scale(.96);filter:blur(7px)}100%{opacity:0;visibility:hidden}}
+@keyframes cineFinal{0%,62%{opacity:0;transform:scale(1.06);filter:blur(9px)}73%{opacity:1;transform:none;filter:none}100%{opacity:1}}
 .act-logo .intro-mark{margin-bottom:24px}
 .cine-name{font-size:clamp(38px,8vw,84px);font-weight:900;line-height:1.04;margin:0;letter-spacing:.01em}
 .cine-name .l{display:inline-block;opacity:0;animation:cineLetter .65s cubic-bezier(.2,.8,.2,1) both}
 .cine-name .grad{background:linear-gradient(92deg,var(--cyan),#9d7bff,var(--cyan));background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.cine-name .l .grad-in{display:inline-block}
 @keyframes cineLetter{from{transform:translateY(46px) scale(.9);opacity:0;filter:blur(9px)}to{transform:none;opacity:1;filter:blur(0)}}
 .cine-cards{display:flex;gap:16px;justify-content:center;flex-wrap:nowrap;max-width:100%}
 .cine-card{width:clamp(104px,28vw,252px);background:#0b1224f2;border:1px solid var(--line);border-radius:18px;overflow:hidden;
@@ -259,7 +260,7 @@ body.intro-locked{overflow:hidden}
     <div class="cine-act act-logo">
       <div class="intro-mark">K</div>
       <p class="intro-kicker">Aspiring Software Developer</p>
-      <h1 class="cine-name"><span class="l" style="animation-delay:.85s">K</span><span class="l" style="animation-delay:.92s">A</span><span class="l" style="animation-delay:.99s">I</span><span class="l" style="animation-delay:1.06s">S</span><span class="l" style="animation-delay:1.13s">&nbsp;</span><span class="l grad" style="animation-delay:1.2s">H</span><span class="l grad" style="animation-delay:1.27s">A</span><span class="l grad" style="animation-delay:1.34s">V</span><span class="l grad" style="animation-delay:1.41s">E</span><span class="l grad" style="animation-delay:1.48s">R</span><span class="l grad" style="animation-delay:1.55s">Y</span></h1>
+      <h1 class="cine-name"><span class="l" style="animation-delay:.85s">K</span><span class="l" style="animation-delay:.92s">A</span><span class="l" style="animation-delay:.99s">I</span><span class="l" style="animation-delay:1.06s">S</span><span class="l" style="animation-delay:1.13s">&nbsp;</span><span class="l" style="animation-delay:1.2s"><span class="grad grad-in">H</span></span><span class="l" style="animation-delay:1.27s"><span class="grad grad-in">A</span></span><span class="l" style="animation-delay:1.34s"><span class="grad grad-in">V</span></span><span class="l" style="animation-delay:1.41s"><span class="grad grad-in">E</span></span><span class="l" style="animation-delay:1.48s"><span class="grad grad-in">R</span></span><span class="l" style="animation-delay:1.55s"><span class="grad grad-in">Y</span></span></h1>
       <p class="intro-tag">I build playable products for web &amp; mobile.</p>
     </div>
     <div class="cine-act act-cards">
@@ -272,7 +273,7 @@ body.intro-locked{overflow:hidden}
     </div>
     <div class="cine-act act-final">
       <div class="cine-smallmark">K</div>
-      <p class="cine-big"><span class="w2line"><span class="wd" style="animation-delay:5.3s">LET’S</span> <span class="wd" style="animation-delay:5.5s">BUILD</span> <span class="wd grad" style="animation-delay:5.7s">SOMETHING</span></span><span class="w2line"><span class="wd" style="animation-delay:5.9s">GREAT</span> <span class="wd grad" style="animation-delay:6.1s">TOGETHER</span></span></p>
+      <p class="cine-big"><span class="w2line"><span class="wd" style="animation-delay:5.3s">LET’S</span> <span class="wd" style="animation-delay:5.5s">BUILD</span> <span class="wd" style="animation-delay:5.7s"><span class="grad">SOMETHING</span></span></span><span class="w2line"><span class="wd" style="animation-delay:5.9s">GREAT</span> <span class="wd" style="animation-delay:6.1s"><span class="grad">TOGETHER</span></span></span></p>
       <p class="cine-finalname">KAIS HAVERY · OPEN TO INTERNSHIPS</p>
     </div>
   </div>

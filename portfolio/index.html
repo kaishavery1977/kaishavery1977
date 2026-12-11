@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kais Havery — Aspiring Software Developer & AI Enthusiast</title>
+<meta name="description" content="Portfolio of Kais Havery: ArtVault (Flutter web + Android, real-time sync), Tic Tac Toe 3D (custom OpenGL engine + minimax AI), Aqua Rivals 2D & 3D games. Open to internships.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kais Havery — Portfolio">
+<meta property="og:title" content="Kais Havery — Aspiring Software Developer">
+<meta property="og:description" content="Flutter, Android, Java, Python & AI-assisted development. Live demos included.">
+<meta property="og:url" content="https://kaishavery1977.github.io/kaishavery1977/">
+<meta property="og:image" content="https://kaishavery1977.github.io/kaishavery1977/assets/og-cover.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kais Havery — Portfolio">
+<meta name="twitter:description" content="ArtVault · Tic Tac Toe 3D · Aqua Rivals — live demos inside.">
+<meta name="twitter:image" content="https://kaishavery1977.github.io/kaishavery1977/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<style>
+:root{
+  --cyan:#2FE7FF; --violet:#8B5CF6; --bg:#05070f; --panel:#0b1224cc; --line:#1f3a5f;
+  --txt:#eaf4ff; --mut:#8aa3c8; --ok:#5BFFC8; --radius:22px;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--txt);background:
+  radial-gradient(1100px 620px at 85% -10%,#2a1660aa,transparent 60%),
+  radial-gradient(900px 700px at -10% 105%,#07304aaa,transparent 60%),
+  linear-gradient(180deg,#05070f,#070b18 40%,#05070f);min-height:100vh;overflow-x:hidden}
+a{color:var(--cyan)}
+::selection{background:var(--violet);color:#fff}
+
+/* ambient floating orbs */
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.orb.one{width:340px;height:340px;background:#134e7a;top:-120px;right:-80px}
+.orb.two{width:280px;height:280px;background:#3b1470;bottom:-100px;left:-80px;animation-delay:-6s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-40px,50px) scale(1.12)}}
+
+/* cursor glow */
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,#2fe7ff22,transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%;transition:opacity .4s}
+
+.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 20px 70px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:#05070fb8;border-bottom:1px solid #1f3a5f66}
+.nav-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
+.brand{font-weight:800;letter-spacing:.02em;color:var(--txt);text-decoration:none}
+.brand b{color:var(--cyan)}
+.nav-links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.nav-links a{color:var(--mut);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;transition:.25s}
+.nav-links a:hover{color:#fff;background:#1f3a5f88}
+.sound-btn{border:1px solid var(--line);background:#0b1224;color:var(--cyan);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.sound-btn:hover{border-color:var(--cyan)}
+
+/* hero */
+.hero{padding:84px 0 30px;text-align:center}
+.eyebrow{display:inline-block;border:1px solid var(--line);background:#0b1224aa;color:var(--cyan);
+  padding:7px 16px;border-radius:999px;font-size:12px;letter-spacing:.18em;font-weight:700}
+.hero h1{font-size:clamp(44px,8vw,92px);line-height:1.02;margin:22px 0 8px;font-weight:900;letter-spacing:-.02em}
+.hero h1 .grad{background:linear-gradient(92deg,var(--cyan),#9d7bff 55%,var(--cyan));background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.hero .sub{font-size:clamp(17px,2.6vw,23px);color:var(--mut);max-width:760px;margin:10px auto 0;line-height:1.5}
+.hero .meta{margin-top:14px;color:#5f7ca3;font-size:14px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;padding:15px 26px;border-radius:999px;
+  transition:transform .2s, box-shadow .2s, background .2s;font-size:15px}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(180deg,#5eeeff,#14b8d4);color:#03222b;box-shadow:0 10px 34px #2fe7ff33}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 44px #2fe7ff55}
+.btn-ghost{border:1px solid var(--line);color:var(--txt);background:#0b122499}
+.btn-ghost:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:140px}
+.stat b{display:block;font-size:24px;color:var(--cyan)}
+.stat span{font-size:12px;color:var(--mut);letter-spacing:.06em}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* sections */
+section{margin-top:74px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+.sec-head h2{font-size:clamp(26px,4vw,38px);margin:0}
+.sec-head .bar{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+/* project cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;position:relative}
+.card:hover{transform:translateY(-8px);border-color:var(--cyan);box-shadow:0 24px 60px #00000088,0 0 0 1px #2fe7ff33}
+.card .thumb{height:230px;overflow:hidden;background:#081020}
+.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .thumb img{transform:scale(1.07)}
+.card .body{padding:22px 22px 24px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--violet);border:1px solid #8b5cf666;
+  padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.card h3{margin:0 0 8px;font-size:22px}
+.card p{color:var(--mut);line-height:1.55;margin:0 0 14px;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.chip{font-size:12px;background:#0e1a30;border:1px solid var(--line);color:#bcd7f5;padding:5px 11px;border-radius:999px}
+.card .links{display:flex;gap:10px;flex-wrap:wrap}
+.mini{display:inline-block;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:999px;transition:.2s}
+.mini.solid{background:linear-gradient(180deg,#5eeeff,#14b8d4);color:#03222b}
+.mini.line{border:1px solid var(--line);color:var(--txt)}
+.mini:hover{transform:translateY(-2px)}
+.mini:active{transform:scale(.96)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;transition:.3s}
+.skill:hover{border-color:var(--cyan);transform:translateY(-4px)}
+.skill h4{margin:0 0 10px;font-size:16px;color:#fff}
+.skill p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.6}
+
+/* timeline / certs */
+.tl{display:grid;gap:14px}
+.tl-item{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:.3s}
+.tl-item:hover{border-color:var(--violet);transform:translateX(6px)}
+.tl-item .when{color:var(--cyan);font-weight:800;font-size:13px;min-width:118px;padding-top:2px}
+.tl-item h4{margin:0 0 4px;font-size:16px}
+.tl-item p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.55}
+
+/* contact */
+.contact{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:52px 24px}
+.contact h2{margin:0 0 10px;font-size:clamp(28px,4.5vw,42px)}
+.contact p{color:var(--mut);max-width:560px;margin:0 auto 26px;line-height:1.6}
+footer{text-align:center;color:#5f7ca3;font-size:13px;margin-top:44px}
+footer .heart{color:#ff7aa8}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:640px){ .tl-item{flex-direction:column;gap:6px} .tl-item .when{min-width:0} }
+</style>
+</head>
+<body>
+<div class="orb one"></div><div class="orb two"></div>
+<div id="glow"></div>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#top">KAIS<b>.</b>HAVERY</a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+      <button class="sound-btn" id="soundBtn" aria-pressed="false">🔇 Sound: Off</button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <header class="hero">
+    <span class="eyebrow reveal">OPEN TO INTERNSHIPS · KALYAN, INDIA</span>
+    <h1 class="reveal">I build <span class="grad">playable products</span><br>for web &amp; mobile.</h1>
+    <p class="sub reveal">Aspiring Software Developer &amp; AI enthusiast — BSc Computer Science student shipping cross-platform apps, custom game engines, and secure multiplayer backends. Vibe coder by workflow, engineer by testing.</p>
+    <p class="meta reveal">Smt. Chandibai Himathmal Mansukhani College · English · Hindi</p>
+    <div class="cta reveal">
+      <a class="btn btn-primary sfx" href="#projects">▶ Explore my work</a>
+      <a class="btn btn-ghost sfx" href="https://github.com/kaishavery1977/releases/download/v1.0.1/TicTacToe3D-NeonFuture.apk">⬇ Download TicTacToe APK</a>
+      <a class="btn btn-ghost sfx" href="https://www.linkedin.com/in/kais-havery" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b data-count="4">0</b><span>SHIPPED PROJECTS</span></div>
+      <div class="stat"><b data-count="113">0</b><span>KB — SMALLEST APK</span></div>
+      <div class="stat"><b data-count="248">0</b><span>TESTS IN ARTVAULT</span></div>
+      <div class="stat"><b data-count="2">0</b><span>PLATFORMS, ONE CODEBASE</span></div>
+    </div>
+  </header>
+
+  <section id="projects">
+    <div class="sec-head reveal"><h2>Featured Projects</h2><div class="bar"></div></div>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="thumb"><img src="assets/artvault-onboarding.jpg" alt="ArtVault onboarding — Curate Your Collection" loading="lazy"></div>
+        <div class="body">
+          <span class="tag">FLUTTER · WEB + ANDROID</span>
+          <h3>ArtVault — Private Gallery</h3>
+          <p>Secure offline-first art collection manager. One Flutter codebase for web and Android with real-time sync in ~2–3 seconds, AES-256 encrypted vault, biometrics + on-device face unlock, and server-verified Pro purchases.</p>
+          <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">Firebase</span><span class="chip">Supabase</span><span class="chip">Hive AES-256</span><span class="chip">ML Kit</span></div>
+          <div class="links">
+            <a class="mini solid sfx" href="https://artvault-d69d0.web.app/" target="_blank" rel="noopener">🌐 Live web app</a>
+            <a class="mini line sfx" href="https://github.com/kaishavery1977/artvault" target="_blank" rel="noopener">Source ↗</a>
+            <a class="mini line sfx" href="https://github.com/kaishavery1977/artvault/releases/tag/v0.1.0">⬇ APK v0.1.0</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="thumb"><img src="assets/tictactoe-game.jpg" alt="Tic Tac Toe 3D neon board gameplay" loading="lazy"></div>
+        <div class="body">
+          <span class="tag">ANDROID · OPENGL ES 3.0</span>
+          <h3>Tic Tac Toe 3D — Neon Future</h3>
+          <p>A native 3D game with a from-scratch OpenGL engine (no Unity/Gradle/assets), perfect minimax AI, and authoritative online multiplayer. Signed APK ≈ 113 KB with a playable browser demo.</p>
+          <div class="chips"><span class="chip">Java</span><span class="chip">OpenGL ES</span><span class="chip">GLSL</span><span class="chip">Python backend</span><span class="chip">Minimax</span></div>
+          <div class="links">
+            <a class="mini solid sfx" href="./tictactoe-demo.html">▶ Play browser demo</a>
+            <a class="mini line sfx" href="https://github.com/kaishavery1977/tictactoe-online" target="_blank" rel="noopener">Source ↗</a>
+            <a class="mini line sfx" href="https://github.com/kaishavery1977/tictactoe-online/releases/tag/v1.0.1">⬇ APK v1.0.1</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="thumb"><img src="assets/aqua3d-game.jpg" alt="Aqua Rivals 3D split-screen gameplay" loading="lazy"></div>
+        <div class="body">
+          <span class="tag">DESKTOP · PANDA3D</span>
+          <h3>Aqua Rivals 3D</h3>
+          <p>3D competitive aquarium race for two players on one keyboard — separate tanks, catch/feed/grow mechanics, missions, stars, and ten campaign levels, optimized to a strict 60 FPS frame budget on integrated graphics.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Panda3D</span><span class="chip">3D graphics</span><span class="chip">PyInstaller</span></div>
+          <div class="links">
+            <a class="mini solid sfx" href="https://github.com/kaishavery1977/aqua-rivals-3d" target="_blank" rel="noopener">View repo ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="thumb"><img src="assets/aqua2d-game.jpg" alt="Aqua Rivals 2D gameplay — feed fish demo" loading="lazy"></div>
+        <div class="body">
+          <span class="tag">DESKTOP · PYGAME</span>
+          <h3>Aqua Rivals 2D</h3>
+          <p>2D local-multiplayer aquarium battle with fully procedural art and audio, aspect-perfect fullscreen scaling, missions/shop/progression — including a scripted 64-second in-game demo.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Pygame</span><span class="chip">Procedural art</span><span class="chip">Local MP</span></div>
+          <div class="links">
+            <a class="mini solid sfx" href="https://github.com/kaishavery1977/aqua-rivals-2d" target="_blank" rel="noopener">View repo ↗</a>
+            <a class="mini line sfx" href="https://github.com/kaishavery1977/aqua-rivals-2d/blob/main/assets/demo/how_to_play.mp4" target="_blank" rel="noopener">▶ Demo video</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head reveal"><h2>Technical Skills</h2><div class="bar"></div></div>
+    <div class="skills">
+      <div class="skill reveal"><h4>💻 Languages</h4><p>Dart · Java · Python · HTML · SQL</p></div>
+      <div class="skill reveal"><h4>📱 Mobile &amp; Games</h4><p>Flutter · Android SDK · OpenGL ES / GLSL · Panda3D · Pygame · custom engines</p></div>
+      <div class="skill reveal"><h4>☁️ Cloud &amp; Backend</h4><p>Firebase · Firestore · Supabase · REST APIs · real-time sync · offline-first storage</p></div>
+      <div class="skill reveal"><h4>🧪 Quality &amp; Tools</h4><p>Git &amp; GitHub · GitHub Actions · CodeQL · Gitleaks · Lighthouse CI · unit/widget testing</p></div>
+      <div class="skill reveal"><h4>🤖 AI-Assisted Dev</h4><p>Vibe coding workflows · Generative AI tools · rapid prototyping with tests &amp; CI guardrails</p></div>
+      <div class="skill reveal"><h4>🧭 Strengths</h4><p>Team collaboration · adaptive learning · technical communication · proactive execution</p></div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <div class="sec-head reveal"><h2>Education &amp; Certifications</h2><div class="bar"></div></div>
+    <div class="tl">
+      <div class="tl-item reveal"><div class="when">2026 — Now</div><div><h4>BSc Computer Science (Second Year)</h4><p>Smt. Chandibai Himathmal Mansukhani College, Kalyan, Maharashtra.</p></div></div>
+      <div class="tl-item reveal"><div class="when">Oct 2026</div><div><h4>Qiskit Fall Fest 2026 — IBM Quantum</h4><p>Participation certificate for the official IBM Quantum event.</p></div></div>
+      <div class="tl-item reveal"><div class="when">Mar 2026</div><div><h4>AI Tools &amp; ChatGPT Workshop — Be10x</h4><p>AI presentations, data analysis, coding and debugging workflows.</p></div></div>
+      <div class="tl-item reveal"><div class="when">Jun 2026</div><div><h4>Deloitte Job Simulations — Forage</h4><p>Cyber security and Data Analytics (incl. forensic technology) practical-task certificates.</p></div></div>
+      <div class="tl-item reveal"><div class="when">2021 – 2022</div><div><h4>Introduction to AI — Procoders SUPER CODERS</h4><p>Foundational artificial intelligence program (Sep 2021 – Feb 2022).</p></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact reveal">
+      <h2>Let’s build something together</h2>
+      <p>Open to internships in software, web, Android, AI-assisted development, and automation. The fastest way to reach me is email or LinkedIn.</p>
+      <div class="cta" style="margin-top:8px">
+        <a class="btn btn-primary sfx" href="mailto:kaishavery1977@gmail.com">✉️ kaishavery1977@gmail.com</a>
+        <a class="btn btn-ghost sfx" href="https://www.linkedin.com/in/kais-havery" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost sfx" href="https://github.com/kaishavery1977" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Crafted with pride by <b>Kais Havery</b> · © 2026 · <span class="heart">♥</span> Built as a single static page — no tracking.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* --- cursor glow (desktop only) --- */
+  var glow = document.getElementById("glow");
+  if (!reduced && window.matchMedia("(pointer:fine)").matches) {
+    window.addEventListener("pointermove", function(e){
+      glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px";
+    }, {passive:true});
+  } else { glow.style.display = "none"; }
+
+  /* --- scroll reveal --- */
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.12});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* --- animated counters --- */
+  function animateCount(el){
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    if (reduced) { el.textContent = target; return; }
+    var start = null, dur = 1300;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { animateCount(en.target); cio.unobserve(en.target); }
+      });
+    }, {threshold: 0.4});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else { counters.forEach(animateCount); }
+
+  /* --- procedural UI sounds (Web Audio, no audio files) --- */
+  var ctx = null, enabled = false;
+  var btn = document.getElementById("soundBtn");
+  function ensureCtx(){
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ctx = new AC();
+    }
+    if (ctx && ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  function tone(freq, dur, type, gain, when, slideTo){
+    if (!ctx || !enabled) return;
+    var t0 = ctx.currentTime + (when || 0);
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(gain || 0.12, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function sfx(name){
+    if (!enabled || !ensureCtx()) return;
+    if (name === "click") tone(720, 0.09, "sine", 0.10, 0, 520);
+    else if (name === "hover") tone(980, 0.06, "triangle", 0.045);
+    else if (name === "success") { tone(660, 0.12, "sine", 0.12); tone(880, 0.16, "sine", 0.12, 0.09); tone(1320, 0.22, "sine", 0.10, 0.18); }
+  }
+  btn.addEventListener("click", function(){
+    enabled = !enabled;
+    btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    btn.textContent = enabled ? "🔊 Sound: On" : "🔇 Sound: Off";
+    if (enabled) { ensureCtx(); sfx("success"); }
+  });
+  document.querySelectorAll(".sfx").forEach(function(el){
+    el.addEventListener("click", function(){ sfx("click"); });
+  });
+  document.querySelectorAll(".card, .skill, .tl-item").forEach(function(el){
+    el.addEventListener("pointerenter", function(){ sfx("hover"); });
+  });
+})();
+</script>
+</body>
+</html>

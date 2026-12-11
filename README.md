@@ -11,6 +11,7 @@ BSc Computer Science student at **Smt. Chandibai Himathmal Mansukhani College** 
 > **Open to internships** in software development, web development, Android/iOS development, AI-assisted development, automation, or related roles.
 
 <p>
+  <a href="https://kaishavery1977.github.io/kaishavery1977/"><img src="https://img.shields.io/badge/Portfolio-Live%20Site-14B8D4?style=for-the-badge&amp;logo=react&amp;logoColor=white" alt="Portfolio"></a>
   <a href="https://www.linkedin.com/in/kais-havery"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn"></a>
   <a href="mailto:kaishavery1977@gmail.com"><img src="https://img.shields.io/badge/Email-kaishavery1977%40gmail.com-D14836?style=for-the-badge&amp;logo=gmail&amp;logoColor=white" alt="Email"></a>
   <a href="https://github.com/kaishavery1977/tictactoe-online"><img src="https://img.shields.io/badge/GitHub-tictactoe--online-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Featured GitHub repo"></a>

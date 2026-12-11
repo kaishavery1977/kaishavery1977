@@ -61,6 +61,18 @@ A native Android 3D tic-tac-toe game built **without a game engine, Gradle, or t
 
 ---
 
+## 🌊 Also Built — Aqua Rivals 2D & 3D
+
+Desktop aquarium battle games in Python — **Pygame** (2D: procedural art/audio, 64s scripted demo) and **Panda3D** (3D: split-screen tanks, 10-level campaign, merged-geometry fish optimized to a 16.6 ms frame budget on integrated graphics).
+
+<p>
+  <a href="https://github.com/kaishavery1977/aqua-rivals-2d"><b>Aqua Rivals 2D →</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/kaishavery1977/aqua-rivals-3d"><b>Aqua Rivals 3D →</b></a>
+</p>
+
+---
+
 ## 🛠️ What I Build
 
 |  |  |

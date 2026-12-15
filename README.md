@@ -19,6 +19,28 @@ BSc Computer Science student at **Smt. Chandibai Himathmal Mansukhani College** 
 
 ---
 
+## 📈 GitHub Activity
+
+<p align="center">
+  <a href="https://ghfind.com/u/kaishavery1977?ref=badge">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://ghfind.com/api/card/mini/kaishavery1977?theme=dark" />
+      <img src="https://ghfind.com/api/card/mini/kaishavery1977?theme=light" alt="Kais Havery — ghfind GitHub score card" width="440" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=kaishavery1977&amp;show_icons=true&amp;hide_border=true&amp;include_all_commits=false&amp;count_private=false&amp;theme=github_dark" alt="Kais Havery GitHub stats" height="165">
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=kaishavery1977&amp;layout=compact&amp;hide_border=true&amp;theme=github_dark" alt="Kais Havery most used languages" height="165">
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com/?user=kaishavery1977&amp;hide_border=true&amp;theme=dark" alt="Kais Havery contribution streak">
+</p>
+
+---
+
 ## 🚀 Featured Projects
 
 ### 🎨 ArtVault — Secure Offline-First Art Collection Manager (Flutter)
@@ -38,9 +60,15 @@ One Flutter codebase for **Web + Android**, synced across devices in ~2–3 seco
   <a href="https://github.com/kaishavery1977/artvault/releases/tag/v0.1.0">Release v0.1.0</a>
 </p>
 
+<p>
+  <a href="https://github.com/kaishavery1977/artvault/stargazers"><img src="https://img.shields.io/github/stars/kaishavery1977/artvault?style=flat&amp;logo=github" alt="ArtVault stars"></a>
+  <a href="https://github.com/kaishavery1977/artvault/forks"><img src="https://img.shields.io/github/forks/kaishavery1977/artvault?style=flat&amp;logo=github" alt="ArtVault forks"></a>
+  <img src="https://img.shields.io/github/license/kaishavery1977/artvault?style=flat" alt="ArtVault license">
+</p>
+
 ---
 
-## 🚀 Featured Project — Tic Tac Toe 3D · Neon Future
+### 🎮 Tic Tac Toe 3D · Neon Future — Custom OpenGL ES 3.0 Engine (Java)
 
 A native Android 3D tic-tac-toe game built **without a game engine, Gradle, or third-party runtime libraries**.
 
@@ -60,9 +88,16 @@ A native Android 3D tic-tac-toe game built **without a game engine, Gradle, or t
   <a href="https://github.com/kaishavery1977/tictactoe-online/blob/main/docs/ARCHITECTURE.md">Architecture</a>
 </p>
 
+<p>
+  <a href="https://github.com/kaishavery1977/tictactoe-online/stargazers"><img src="https://img.shields.io/github/stars/kaishavery1977/tictactoe-online?style=flat&amp;logo=github" alt="Tic Tac Toe 3D stars"></a>
+  <a href="https://github.com/kaishavery1977/tictactoe-online/forks"><img src="https://img.shields.io/github/forks/kaishavery1977/tictactoe-online?style=flat&amp;logo=github" alt="Tic Tac Toe 3D forks"></a>
+  <img src="https://img.shields.io/github/license/kaishavery1977/tictactoe-online?style=flat" alt="Tic Tac Toe 3D license">
+  <a href="https://github.com/kaishavery1977/tictactoe-online/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/kaishavery1977/tictactoe-online/ci.yml?style=flat&amp;logo=githubactions" alt="Tic Tac Toe 3D CI status"></a>
+</p>
+
 ---
 
-## 🌊 Also Built — Aqua Rivals 2D & 3D
+### 🌊 Aqua Rivals 2D & 3D — Python Aquarium Battle Games
 
 Desktop aquarium battle games in Python — **Pygame** (2D: procedural art/audio, 64s scripted demo) and **Panda3D** (3D: split-screen tanks, 10-level campaign, merged-geometry fish optimized to a 16.6 ms frame budget on integrated graphics).
 
@@ -73,6 +108,14 @@ Desktop aquarium battle games in Python — **Pygame** (2D: procedural art/audio
   &nbsp;·&nbsp;
   <a href="https://github.com/kaishavery1977/aqua-rivals-3d-2"><b>Aqua Rivals 3D 2.0 (Android) →</b></a>
 </p>
+
+<p>
+  <a href="https://github.com/kaishavery1977/aqua-rivals-2d/stargazers"><img src="https://img.shields.io/github/stars/kaishavery1977/aqua-rivals-2d?style=flat&amp;logo=github" alt="Aqua Rivals 2D stars"></a>
+  <a href="https://github.com/kaishavery1977/aqua-rivals-3d/stargazers"><img src="https://img.shields.io/github/stars/kaishavery1977/aqua-rivals-3d?style=flat&amp;logo=github" alt="Aqua Rivals 3D stars"></a>
+  <a href="https://github.com/kaishavery1977/aqua-rivals-3d-2/stargazers"><img src="https://img.shields.io/github/stars/kaishavery1977/aqua-rivals-3d-2?style=flat&amp;logo=github" alt="Aqua Rivals 3D 2.0 stars"></a>
+</p>
+
+> ⭐ If a project is useful to you, a star helps others discover it — thank you!
 
 ---
 
@@ -91,11 +134,19 @@ Desktop aquarium battle games in Python — **Pygame** (2D: procedural art/audio
 
 **Cloud & backend:** Firebase (Auth, Firestore, Storage, Hosting, Functions) · Supabase · REST APIs · real-time sync · offline-first storage
 
-**Tools & quality:** Git & GitHub · GitHub Actions CI/CD · CodeQL · Gitleaks · Lighthouse CI · unit/widget testing
+**Tools & quality:** Git &amp; GitHub · GitHub Actions CI/CD · CodeQL · Gitleaks · Lighthouse CI · unit/widget testing
 
-**Also:** Linux basics · MS Office Suite · AI-assisted (vibe) coding & automation
+**Also:** Linux basics · MS Office Suite · AI-assisted (vibe) coding &amp; automation
 
 **Strengths:** team collaboration · adaptive learning · technical communication · proactive execution
+
+---
+
+## 🤝 Open Source & Collaboration
+
+- 🌱 **Actively contributing** to open-source projects in the Flutter / Dart, Android, and Python (Panda3D, Pygame) ecosystems — bug fixes, tests, and documentation-with-code.
+- 👋 **Contributions welcome** on my repositories — see each repo's README (install / run / test) and [`CONTRIBUTING.md`](https://github.com/kaishavery1977/tictactoe-online/blob/main/CONTRIBUTING.md) in Tic Tac Toe 3D. Open an issue first for anything larger than a small fix.
+- 💬 Happy to talk about Android games, offline-first apps, minimax AI, or Python standard-library backends.
 
 ---
 
@@ -104,7 +155,7 @@ Desktop aquarium battle games in Python — **Pygame** (2D: procedural art/audio
 - **BSc Computer Science (Second Year)** — Smt. Chandibai Himathmal Mansukhani College, Kalyan
 - **Python Programming Certificate** (2026)
 - **Introduction to Artificial Intelligence** — Procoders SUPER CODERS Program (Sep 2021 – Feb 2022)
-- **AI Tools & ChatGPT Workshop** — Be10x (Mar 2026): AI presentations, data analysis, coding & debugging
+- **AI Tools & ChatGPT Workshop** — Be10x (Mar 2026): AI presentations, data analysis, coding &amp; debugging
 - **Cyber Job Simulation** — Deloitte via Forage (Jun 2026)
 - **Data Analytics Job Simulation** — Deloitte via Forage (Jan–Jun 2026)
 - **Customer Service Job Simulation** — Forage (Jun 2026)

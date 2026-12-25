@@ -771,8 +771,10 @@ body.intro-locked{overflow:hidden}
           playThumb(thumb);
         });
         thumb.addEventListener("pointerleave", function(){ userPaused = false; pauseThumb(thumb); });
-        /* on fine pointers a click while hovering pauses the demo until you leave */
-        thumb.addEventListener("click", function(){ userPaused = true; pauseThumb(thumb); });
+        /* pointerdown fires before the re-enter synthetic events: mark first */
+        var markPaused = function(){ userPaused = true; };
+        thumb.addEventListener("pointerdown", markPaused);
+        thumb.addEventListener("click", function(){ pauseThumb(thumb); });
       } else {
         /* touch / no-hover: tap toggles play-pause */
         thumb.addEventListener("click", function(){

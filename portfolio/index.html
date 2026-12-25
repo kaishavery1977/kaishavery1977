@@ -107,6 +107,10 @@ section{margin-top:74px}
 .card .thumb img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card:hover .thumb img{transform:scale(1.07)}
 .demo-badge{position:absolute;right:10px;bottom:10px;background:#000000a6;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px;pointer-events:none}
+.thumb{cursor:pointer}
+.thumb.playing .demo-badge{background:#000000d9;color:transparent;font-size:0}
+.thumb.playing .demo-badge::after{content:"❚❚";color:#fff;font-size:11px}
+.thumb:focus-visible{outline:2px solid var(--cyan);outline-offset:-4px}
 .card .body{padding:22px 22px 24px}
 .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--violet);border:1px solid #8b5cf666;
   padding:4px 10px;border-radius:999px;margin-bottom:10px}
@@ -388,10 +392,10 @@ body.intro-locked{overflow:hidden}
       <a class="btn btn-ghost sfx" href="https://www.linkedin.com/in/kais-havery" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="stats reveal">
-      <div class="stat"><b data-count="4">0</b><span>SHIPPED PROJECTS</span></div>
-      <div class="stat"><b data-count="113">0</b><span>KB — SMALLEST APK</span></div>
-      <div class="stat"><b data-count="248">0</b><span>TESTS IN ARTVAULT</span></div>
-      <div class="stat"><b data-count="2">0</b><span>PLATFORMS, ONE CODEBASE</span></div>
+      <div class="stat"><b data-count="4">4</b><span>SHIPPED PROJECTS</span></div>
+      <div class="stat"><b data-count="113">113</b><span>KB — SMALLEST APK</span></div>
+      <div class="stat"><b data-count="248">248</b><span>TESTS IN ARTVAULT</span></div>
+      <div class="stat"><b data-count="2">2</b><span>PLATFORMS, ONE CODEBASE</span></div>
     </div>
   </header>
 
@@ -400,7 +404,7 @@ body.intro-locked{overflow:hidden}
     <div class="grid">
 
       <article class="card reveal">
-        <div class="thumb"><img src="assets/demo-artvault.gif" alt="ArtVault demo — curating your collection" loading="lazy"><span class="demo-badge">▶ DEMO</span></div>
+        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/poster-artvault.jpg" src="assets/demo-artvault.mp4" aria-label="ArtVault demo video"><span class="demo-badge">▶ DEMO</span></video></div>
         <div class="body">
           <span class="tag">FLUTTER · WEB + ANDROID</span>
           <h3>ArtVault — Private Gallery</h3>
@@ -415,7 +419,7 @@ body.intro-locked{overflow:hidden}
       </article>
 
       <article class="card reveal">
-        <div class="thumb"><img src="assets/demo-tictactoe.gif" alt="Tic Tac Toe 3D gameplay demo" loading="lazy"><span class="demo-badge">▶ DEMO</span></div>
+        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/poster-tictactoe.jpg" src="assets/demo-tictactoe.mp4" aria-label="Tic Tac Toe 3D gameplay demo video"><span class="demo-badge">▶ DEMO</span></video></div>
         <div class="body">
           <span class="tag">ANDROID · OPENGL ES 3.0</span>
           <h3>Tic Tac Toe 3D — Neon Future</h3>
@@ -430,7 +434,7 @@ body.intro-locked{overflow:hidden}
       </article>
 
       <article class="card reveal">
-        <div class="thumb"><video muted loop playsinline preload="none" poster="assets/aqua3d-game.jpg" src="assets/demo-aqua3d.mp4" aria-label="Aqua Rivals 3D gameplay demo video"></video><span class="demo-badge">▶ DEMO</span></div>
+        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/aqua3d-game.jpg" src="assets/demo-aqua3d.mp4" aria-label="Aqua Rivals 3D gameplay demo video"></video><span class="demo-badge">▶ DEMO</span></div>
         <div class="body">
           <span class="tag">DESKTOP · PANDA3D</span>
           <h3>Aqua Rivals 3D</h3>
@@ -443,7 +447,7 @@ body.intro-locked{overflow:hidden}
       </article>
 
       <article class="card reveal">
-        <div class="thumb"><video muted loop playsinline preload="none" poster="assets/aqua2d-game.jpg" src="assets/demo-aqua2d.mp4" aria-label="Aqua Rivals 2D demo video"></video><span class="demo-badge">▶ DEMO</span></div>
+        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/aqua2d-game.jpg" src="assets/demo-aqua2d.mp4" aria-label="Aqua Rivals 2D demo video"></video><span class="demo-badge">▶ DEMO</span></div>
         <div class="body">
           <span class="tag">DESKTOP · PYGAME</span>
           <h3>Aqua Rivals 2D</h3>
@@ -724,18 +728,49 @@ body.intro-locked{overflow:hidden}
     });
   }
 
-  /* --- card demo videos: play (muted, inline) only while on screen --- */
-  if (!reduced && "IntersectionObserver" in window) {
-    var vids = document.querySelectorAll(".thumb video");
-    if (vids.length) {
-      var vio = new IntersectionObserver(function(entries){
-        entries.forEach(function(en){
-          if (en.isIntersecting) { var p = en.target.play(); if (p && p.catch) p.catch(function(){}); }
-          else en.target.pause();
-        });
-      }, {threshold: 0.35});
-      vids.forEach(function(v){ vio.observe(v); });
-    }
+  /* --- card demo videos: visitor-controlled playback ---
+     Hover (fine pointer) or tap/click/focus this tile to play its demo;
+     leaving pauses it. Only one demo plays at a time. No autoplay, so the
+     page stays calm and cheap until a visitor asks for a demo. */
+  if (!reduced) {
+    var thumbs = document.querySelectorAll(".thumb");
+    var hoverOK = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var playThumb = function(thumb){
+      var v = thumb.querySelector("video");
+      if (!v || !thumb.textContent) return;
+      if (!v.paused) return;
+      document.querySelectorAll(".thumb video").forEach(function(o){
+        if (o !== v && !o.paused) { o.pause(); o.closest(".thumb").classList.remove("playing"); }
+      });
+      thumb.classList.add("playing");
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){ thumb.classList.remove("playing"); });
+    };
+    var pauseThumb = function(thumb){
+      var v = thumb.querySelector("video");
+      if (!v) return;
+      v.pause();
+      thumb.classList.remove("playing");
+    };
+    thumbs.forEach(function(thumb){
+      var v = thumb.querySelector("video");
+      if (!v) return;
+      thumb.setAttribute("tabindex", "0");
+      thumb.setAttribute("role", "button");
+      thumb.setAttribute("aria-label", "Play or pause demo: " + (v.getAttribute("aria-label") || "project demo"));
+      if (hoverOK) {
+        thumb.addEventListener("pointerenter", function(){ playThumb(thumb); });
+        thumb.addEventListener("pointerleave", function(){ pauseThumb(thumb); });
+      }
+      thumb.addEventListener("click", function(){
+        if (v.paused) playThumb(thumb); else pauseThumb(thumb);
+      });
+      thumb.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); thumb.click(); }
+      });
+      v.addEventListener("pause", function(){ thumb.classList.remove("playing"); });
+      v.addEventListener("play", function(){ thumb.classList.add("playing"); });
+    });
   }
 
   /* --- tuck the sticky nav away while scrolling down (mobile CSS hides it) --- */

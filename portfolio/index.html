@@ -765,10 +765,14 @@ body.intro-locked{overflow:hidden}
       thumb.setAttribute("role", "button");
       thumb.setAttribute("aria-label", "Play or pause demo: " + (v.getAttribute("aria-label") || "project demo"));
       if (hoverOK) {
-        thumb.addEventListener("pointerenter", function(){ playThumb(thumb); });
+        var pausedAt = 0;
+        thumb.addEventListener("pointerenter", function(){
+          if (Date.now() - pausedAt < 600) return; /* click-pause just fired: don't replay */
+          playThumb(thumb);
+        });
         thumb.addEventListener("pointerleave", function(){ pauseThumb(thumb); });
         /* on fine pointers a click while hovering pauses the demo */
-        thumb.addEventListener("click", function(){ pauseThumb(thumb); });
+        thumb.addEventListener("click", function(){ pausedAt = Date.now(); pauseThumb(thumb); });
       } else {
         /* touch / no-hover: tap toggles play-pause */
         thumb.addEventListener("click", function(){

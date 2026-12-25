@@ -193,7 +193,12 @@ footer .heart{color:#ff7aa8}
 .intro-skip{position:absolute;right:22px;bottom:calc(16px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:13px;font-family:inherit;cursor:pointer;border:1px solid var(--line);
   background:#0b1224aa;padding:10px 17px;border-radius:999px;min-height:40px;animation:introUp .8s 2.2s both;z-index:9}
 .intro-skip:hover{color:#fff;border-color:var(--cyan)}
-.intro-hint{position:absolute;left:22px;bottom:calc(26px + env(safe-area-inset-bottom,0px));color:#5f7ca3;font-size:13px;animation:introUp .8s 2.4s both}
+.intro-soundbtn{position:absolute;left:22px;bottom:calc(16px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:13px;font-family:inherit;cursor:pointer;border:1px solid var(--line);
+  background:#0b1224aa;padding:10px 17px;border-radius:999px;min-height:40px;animation:introUp .8s 2.4s both;z-index:9}
+.intro-soundbtn:hover{color:#fff;border-color:var(--cyan)}
+.intro-hint{position:absolute;left:50%;translate:-50% 0;bottom:calc(68px + env(safe-area-inset-bottom,0px));color:#9db8d8;font-size:12px;animation:introUp .8s 2.4s both;pointer-events:none;white-space:nowrap}
+.intro-pulse{position:absolute;left:50%;top:8vh;translate:-50% 0;background:#0b1224e6;border:1px solid var(--cyan);color:#fff;font-size:14px;font-weight:700;padding:10px 20px;border-radius:999px;opacity:0;transform:scale(.9);transition:opacity .25s ease,transform .25s ease;pointer-events:none;z-index:10}
+.intro-pulse.show{opacity:1;transform:scale(1)}
 @keyframes introPop{from{transform:scale(.35) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
 @keyframes introUp{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
 @keyframes introWord{from{transform:translateY(44px) scale(.92);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:blur(0)}}
@@ -280,7 +285,8 @@ body.intro-locked{overflow:hidden}
   .mini{min-height:46px;display:inline-flex;align-items:center}
   .replay-link{min-height:44px}
   .intro-skip{min-height:48px}
-  .sound-btn,.mini,.btn,.nav-links a,.intro-skip,.replay-link{touch-action:manipulation} /* no 300ms tap delay, no double-tap zoom */
+  .intro-soundbtn{min-height:48px}
+  .sound-btn,.mini,.btn,.nav-links a,.intro-skip,.intro-soundbtn,.replay-link{touch-action:manipulation} /* no 300ms tap delay, no double-tap zoom */
 }
 @media (max-width:900px){
   html{scroll-padding-top:122px} /* two-row sticky nav is taller on phones/tablets */
@@ -295,7 +301,8 @@ body.intro-locked{overflow:hidden}
   .nav-links a{padding:12px 6px}
   .hero{padding-top:56px}
   .intro-skip{right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:44px;padding:12px 20px;font-size:14px}
-  .intro-hint{left:16px;bottom:calc(26px + env(safe-area-inset-bottom,0px));font-size:12px}
+  .intro-soundbtn{left:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:44px;padding:12px 18px;font-size:14px}
+  .intro-hint{bottom:calc(70px + env(safe-area-inset-bottom,0px));font-size:11px}
   .card .thumb{height:190px}
   .cine-bar{height:0}
 }
@@ -368,7 +375,9 @@ body.intro-locked{overflow:hidden}
   <div class="cine-bar bottom" aria-hidden="true"></div>
   <div class="cine-timecode" aria-hidden="true"><b>●</b> <span id="cineTc">00:00</span></div>
   <div class="intro-bar" aria-hidden="true"><i id="introBarFill"></i></div>
-  <div class="intro-hint" id="introHint">🔊 Tap anywhere for sound</div>
+  <div class="intro-pulse" id="introPulse" aria-hidden="true">🔊 Sound on</div>
+  <div class="intro-hint" id="introHint">Tap anywhere for sound · Skip to jump ahead</div>
+  <button type="button" class="intro-soundbtn" id="introSoundBtn" aria-label="Toggle intro sound" aria-pressed="true">🔊 Sound: On</button>
   <button type="button" class="intro-skip" id="introSkip" aria-label="Skip intro">Skip intro ›</button>
 </div>
 
@@ -606,6 +615,21 @@ body.intro-locked{overflow:hidden}
     var introDone = false;
     var soundHint = document.getElementById("introHint");
     var skipBtn = document.getElementById("introSkip");
+    var soundBtn = document.getElementById("introSoundBtn");
+    var pulseEl = document.getElementById("introPulse");
+    var pulseTimer = null;
+    var showPulse = function(text){
+      if (!pulseEl) return;
+      pulseEl.textContent = text;
+      pulseEl.classList.add("show");
+      if (pulseTimer) clearTimeout(pulseTimer);
+      pulseTimer = setTimeout(function(){ pulseEl.classList.remove("show"); }, 1100);
+    };
+    var syncSoundBtn = function(){
+      if (!soundBtn) return;
+      soundBtn.setAttribute("aria-pressed", enabled ? "true" : "false");
+      soundBtn.textContent = enabled ? "🔊 Sound: On" : "🔇 Sound: Off";
+    };
     var dismissIntro = function(){
       if (introDone) return;
       introDone = true;
@@ -618,11 +642,30 @@ body.intro-locked{overflow:hidden}
       setTimeout(function(){ if (intro.parentNode) intro.parentNode.removeChild(intro); }, 480);
     };
     var armSound = function(){
+      if (!enabled) return; /* visitor turned sound off via the toggle: stay silent */
       if (audioArmed) { sfx("click"); return; } /* repeat taps: soft tick, film keeps playing */
       audioArmed = true;
       ensureCtx();
       playCues(performance.now() - introStart);
-      if (soundHint) soundHint.textContent = "🔊 Sound on";
+      if (soundHint) soundHint.textContent = "🔊 Sound on · Skip to jump ahead";
+      showPulse("🔊 Sound on");
+    };
+    var toggleIntroSound = function(){
+      var next = !enabled;
+      setSound(next, true);
+      syncSoundBtn();
+      if (next) {
+        if (!audioArmed) {
+          audioArmed = true;
+          ensureCtx();
+          playCues(performance.now() - introStart);
+        } else { ensureCtx(); sfx("success"); }
+        if (soundHint) soundHint.textContent = "🔊 Sound on · Skip to jump ahead";
+        showPulse("🔊 Sound on");
+      } else {
+        if (soundHint) soundHint.textContent = "🔇 Sound off · Skip to jump ahead";
+        showPulse("🔇 Sound off");
+      }
     };
     /* ONE pointerdown listener for mouse + touch + pen. The old code listened
        to BOTH touchstart and click, so a single phone tap fired the handler
@@ -632,10 +675,16 @@ body.intro-locked{overflow:hidden}
         if (e.key === "Escape") { dismissIntro(); return; }
         armSound(); return;
       }
-      /* The Skip button is the only tap target that skips. */
-      if (skipBtn && e.target && e.target.closest && e.target.closest("#introSkip")) {
-        e.preventDefault();
-        dismissIntro(); return;
+      /* Explicit controls win: Skip skips, Sound toggles. Anything else just arms sound. */
+      if (e.target && e.target.closest) {
+        if (e.target.closest("#introSkip")) {
+          e.preventDefault();
+          dismissIntro(); return;
+        }
+        if (e.target.closest("#introSoundBtn")) {
+          e.preventDefault();
+          toggleIntroSound(); return;
+        }
       }
       armSound();
     };
@@ -895,6 +944,11 @@ body.intro-locked{overflow:hidden}
     enabled = on;
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     btn.textContent = on ? "🔊 Sound: On" : "🔇 Sound: Off";
+    var ib = document.getElementById("introSoundBtn");
+    if (ib) {
+      ib.setAttribute("aria-pressed", on ? "true" : "false");
+      ib.textContent = on ? "🔊 Sound: On" : "🔇 Sound: Off";
+    }
     if (!on) { cueTimers.forEach(clearTimeout); cueTimers = []; }
     if (on && !silent) { ensureCtx(); sfx("success"); }
   }

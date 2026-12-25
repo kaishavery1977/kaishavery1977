@@ -128,7 +128,7 @@ section#contact .sec-head .bar{background:linear-gradient(90deg,rgba(176,125,79,
 .thumb{cursor:pointer}
 .thumb.playing .demo-badge{background:#000000d9;color:transparent;font-size:0}
 .thumb.playing .demo-badge::after{content:"❚❚";color:#fff;font-size:11px}
-.thumb:focus-visible{outline:2px solid var(--cyan);outline-offset:-4px}
+.thumb:focus-visible{outline:3px solid #ecd9ab;outline-offset:-6px;box-shadow:inset 0 0 0 2px rgba(201,168,106,.65),0 0 0 4px rgba(201,168,106,.25)}
 .card .body{padding:22px 22px 24px}
 .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--tint,#e8cf9a);border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);--tint:#c9a86a;
   padding:4px 10px;border-radius:999px;margin-bottom:10px}
@@ -305,6 +305,25 @@ body.intro-locked{overflow:hidden}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
   #intro{display:none!important}
+}
+
+/* --- print: clean recruiter-friendly sheet (no nav/intro/animation) --- */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff!important;color:#171008!important}
+  nav,#intro,#glow,.orb,.replay-link,.intro-bar,.demo-badge,.cine-grain{display:none!important}
+  body.intro-locked{overflow:visible}
+  .wrap{max-width:none;padding:0}
+  .hero{padding-top:0}
+  h1,h2,h3,.stat b,.tl-item .when{color:#171008!important}
+  p,.sub,.meta,.contact-note,footer{color:#444!important}
+  .card,.skill,.tl-item,.stat,.contact{background:#fff!important;border:1px solid #ccc!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;break-inside:avoid}
+  .btn,.tag,.chip{box-shadow:none!important}
+  .btn-primary{background:#e8cf9a!important;color:#171008!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .thumb{height:auto!important}
+  .thumb video,.thumb img{max-height:180px}
+  a{color:#171008!important;text-decoration:none}
+  .reveal{opacity:1!important;transform:none!important}
 }
 @media (max-width:640px){ .tl-item{flex-direction:column;gap:6px} .tl-item .when{min-width:0} }
 
@@ -782,10 +801,14 @@ body.intro-locked{overflow:hidden}
     } else fallback();
   });
 
-  /* --- replay intro (footer): reload from the top so the film plays again --- */
+  /* --- replay intro (footer): reload from the top so the film plays again.
+     Respects reduced-motion: if the visitor prefers reduced motion, the
+     intro stays hidden on reload (CSS kill-switch), so replay is a plain
+     scroll-to-top instead of forcing the film. --- */
   var replayBtn = document.getElementById("replayIntro");
   if (replayBtn) replayBtn.addEventListener("click", function(){
     window.location.hash = "";
+    if (reduced) { window.scrollTo({top: 0, behavior: "auto"}); return; }
     window.location.reload();
   });
 

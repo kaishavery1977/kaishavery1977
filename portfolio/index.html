@@ -112,7 +112,19 @@ section{margin-top:74px}
 .card .thumb img,.card .thumb video{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}
 .card .thumb img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card:hover .thumb img{transform:scale(1.07)}
-.demo-badge{position:absolute;right:10px;bottom:10px;background:#000000a6;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px;pointer-events:none}
+.demo-badge{position:absolute;right:10px;bottom:10px;background:#000000a6;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px;pointer-events:none;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card:nth-child(1) .demo-badge{border-color:rgba(201,168,106,.55);color:#ecd9ab}
+.grid .card:nth-child(2) .demo-badge{border-color:rgba(157,176,140,.55);color:#cfe0bd}
+.grid .card:nth-child(3) .demo-badge{border-color:rgba(210,154,132,.55);color:#f2c9b8}
+.grid .card:nth-child(4) .demo-badge{border-color:rgba(176,125,79,.55);color:#ecd9b8}
+.sec-head h2{position:relative}
+.sec-head .bar{background:linear-gradient(90deg,var(--line),transparent)}
+#skills .sec-head h2{color:#cfe0bd}
+#skills .sec-head .bar{background:linear-gradient(90deg,rgba(157,176,140,.55),transparent)}
+#journey .sec-head h2{color:#f2c9b8}
+#journey .sec-head .bar{background:linear-gradient(90deg,rgba(210,154,132,.55),transparent)}
+#contact .sec-head h2{color:#ecd9b8}
+#contact .sec-head .bar{background:linear-gradient(90deg,rgba(176,125,79,.55),transparent)}
 .thumb{cursor:pointer}
 .thumb.playing .demo-badge{background:#000000d9;color:transparent;font-size:0}
 .thumb.playing .demo-badge::after{content:"❚❚";color:#fff;font-size:11px}
@@ -441,7 +453,7 @@ body.intro-locked{overflow:hidden}
     <div class="grid">
 
       <article class="card reveal">
-        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/poster-artvault.jpg" src="assets/demo-artvault.mp4" aria-label="ArtVault demo video"><span class="demo-badge">▶ DEMO</span></video></div>
+        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/poster-artvault.jpg" src="assets/demo-artvault.mp4" aria-label="ArtVault demo video"></video><span class="demo-badge">▶ DEMO</span></div>
         <div class="body">
           <span class="tag">FLUTTER · WEB + ANDROID</span>
           <h3>ArtVault — Private Gallery</h3>
@@ -456,7 +468,7 @@ body.intro-locked{overflow:hidden}
       </article>
 
       <article class="card reveal">
-        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/poster-tictactoe.jpg" src="assets/demo-tictactoe.mp4" aria-label="Tic Tac Toe 3D gameplay demo video"><span class="demo-badge">▶ DEMO</span></video></div>
+        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/poster-tictactoe.jpg" src="assets/demo-tictactoe.mp4" aria-label="Tic Tac Toe 3D gameplay demo video"></video><span class="demo-badge">▶ DEMO</span></div>
         <div class="body">
           <span class="tag">ANDROID · OPENGL ES 3.0</span>
           <h3>Tic Tac Toe 3D — Neon Future</h3>

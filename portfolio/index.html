@@ -765,19 +765,12 @@ body.intro-locked{overflow:hidden}
       thumb.setAttribute("role", "button");
       thumb.setAttribute("aria-label", "Play or pause demo: " + (v.getAttribute("aria-label") || "project demo"));
       if (hoverOK) {
-        var hoverStartedAt = 0;
-        thumb.addEventListener("pointerenter", function(){
-          playThumb(thumb);
-          hoverStartedAt = Date.now();
-        });
+        thumb.addEventListener("pointerenter", function(){ playThumb(thumb); });
         thumb.addEventListener("pointerleave", function(){ pauseThumb(thumb); });
-        /* click right after hover-start is the same gesture, not a toggle;
-           a later click (user intended pause) toggles off */
-        thumb.addEventListener("click", function(){
-          if (Date.now() - hoverStartedAt < 400) return;
-          if (v.paused) playThumb(thumb); else pauseThumb(thumb);
-        });
+        /* on fine pointers a click while hovering pauses the demo */
+        thumb.addEventListener("click", function(){ pauseThumb(thumb); });
       } else {
+        /* touch / no-hover: tap toggles play-pause */
         thumb.addEventListener("click", function(){
           if (v.paused) playThumb(thumb); else pauseThumb(thumb);
         });

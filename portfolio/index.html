@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
 :root{
-  --cyan:#c9a86a; --violet:#7d6a4f; --bg:#0c0a08; --panel:#171410cc; --line:#3a3428;
+  --cyan:#c9a86a; --sage:#9db08c; --rose:#d29a84; --copper:#b07d4f; --violet:#b07d4f; --bg:#0c0a08; --panel:#171410cc; --line:#3a3428;
   --txt:#f5efe4; --mut:#a89a82; --ok:#c9a86a; --radius:22px;
   --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
 }
@@ -42,8 +42,8 @@ a{color:var(--cyan)}
 
 /* ambient floating orbs */
 .orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite alternate}
-.orb.one{width:340px;height:340px;background:#3a2f1c;top:-120px;right:-80px}
-.orb.two{width:280px;height:280px;background:#2e2415;bottom:-100px;left:-80px;animation-delay:-6s}
+.orb.one{width:340px;height:340px;background:#2e3323;top:-120px;right:-80px}
+.orb.two{width:280px;height:280px;background:#33231d;bottom:-100px;left:-80px;animation-delay:-6s}
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-40px,50px) scale(1.12)}}
 
 /* cursor glow */
@@ -78,7 +78,7 @@ nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:#0c0a
 .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;padding:15px 26px;border-radius:999px;
   transition:transform .2s, box-shadow .2s, background .2s;font-size:15px}
 .btn:active{transform:scale(.97)}
-.btn-primary{background:linear-gradient(180deg,#ecd9ab,#c9a86a 55%,#a8874a);color:#171008;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 34px rgba(201,168,106,.28)}
+.btn-primary{background:linear-gradient(120deg,#ecd9ab,#c9a86a 45%,#b07d4f 80%,#9db08c);color:#171008;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 34px rgba(201,168,106,.28)}
 .btn-primary:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 18px 46px rgba(201,168,106,.38)}
 .btn-ghost{border:1px solid rgba(255,255,255,.12);color:var(--txt);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));backdrop-filter:blur(10px) saturate(130%);-webkit-backdrop-filter:blur(10px) saturate(130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 22px rgba(0,0,0,.30)}
 .btn-ghost:hover{transform:translateY(-3px);border-color:var(--cyan)}
@@ -102,6 +102,9 @@ section{margin-top:74px}
 .card{background:var(--panel);background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%,rgba(201,168,106,.05));backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 18px 44px rgba(0,0,0,.38);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
   transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;position:relative}
 .card:hover{transform:translateY(-8px);border-color:var(--cyan);box-shadow:0 24px 60px #00000088,0 0 0 1px #c9a86a33}
+.grid .card:nth-child(2):hover{border-color:#9db08c;box-shadow:0 24px 60px #00000088,0 0 0 1px rgba(157,176,140,.35)}
+.grid .card:nth-child(3):hover{border-color:#d29a84;box-shadow:0 24px 60px #00000088,0 0 0 1px rgba(210,154,132,.35)}
+.grid .card:nth-child(4):hover{border-color:#b07d4f;box-shadow:0 24px 60px #00000088,0 0 0 1px rgba(176,125,79,.35)}
 .card .thumb{height:230px;overflow:hidden;background:#120e0a;position:relative}
 .card .thumb img,.card .thumb video{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}
 .card .thumb img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -112,7 +115,7 @@ section{margin-top:74px}
 .thumb.playing .demo-badge::after{content:"❚❚";color:#fff;font-size:11px}
 .thumb:focus-visible{outline:2px solid var(--cyan);outline-offset:-4px}
 .card .body{padding:22px 22px 24px}
-.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#e8cf9a;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--tint,#e8cf9a);border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);--tint:#c9a86a;
   padding:4px 10px;border-radius:999px;margin-bottom:10px}
 .card h3{margin:0 0 8px;font-size:22px}
 .card p{color:var(--mut);line-height:1.55;margin:0 0 14px;font-size:14.5px}
@@ -192,7 +195,7 @@ footer .heart{color:#c9a86a}
 .intro-name{font-size:clamp(40px,8vw,84px);font-weight:900;line-height:1.02;margin:0;letter-spacing:.01em}
 .intro-name .w{display:inline-block;opacity:0;animation:introWord .9s cubic-bezier(.2,.8,.2,1) forwards}
 .intro-name .w1{animation-delay:.7s}.intro-name .w2{animation-delay:1.05s}
-.intro-name .grad{background:linear-gradient(92deg,var(--cyan),#d8c49a,var(--cyan));background-size:200% 100%;
+.intro-name .grad{background:linear-gradient(92deg,#c9a86a,#d29a84,#9db08c,#c9a86a);background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 .intro-name .w2{animation-name:introWordGrad}
 @keyframes introWordGrad{from{transform:translateY(44px) scale(.92);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:blur(0)}}
@@ -204,7 +207,7 @@ footer .heart{color:#c9a86a}
 .intro-chips span:nth-child(3){animation-delay:2.5s}.intro-chips span:nth-child(4){animation-delay:2.75s}
 .intro-bar{position:absolute;left:50%;bottom:11vh;translate:-50% 0;width:min(380px,72vw);height:4px;background:#3a3428;border-radius:99px;overflow:hidden;z-index:7;
   animation:introUp .8s 1.8s both}
-.intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:99px;
+.intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a86a,#d29a84,#9db08c);border-radius:99px;
   transition:width .3s linear} /* width driven by JS from the intro clock (see tickTc) */
 .intro-skip{position:absolute;right:22px;bottom:calc(16px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:13px;font-family:inherit;cursor:pointer;border:1px solid var(--line);
   background:#171410aa;padding:10px 17px;border-radius:999px;min-height:40px;animation:introUp .8s 2.2s both;z-index:9}
@@ -247,7 +250,7 @@ body.intro-locked{overflow:hidden}
 .act-logo .intro-mark{margin-bottom:24px}
 .cine-name{font-size:clamp(38px,8vw,84px);font-weight:900;line-height:1.04;margin:0;letter-spacing:.01em}
 .cine-name .l{display:inline-block;opacity:0;animation:cineLetter .65s cubic-bezier(.2,.8,.2,1) both}
-.cine-name .grad{background:linear-gradient(92deg,var(--cyan),#d8c49a,var(--cyan));background-size:200% 100%;
+.cine-name .grad{background:linear-gradient(92deg,#c9a86a,#d29a84,#9db08c,#c9a86a);background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 .cine-name .l .grad-in{display:inline-block}
 @keyframes cineLetter{from{transform:translateY(46px) scale(.9);opacity:0;filter:blur(9px)}to{transform:none;opacity:1;filter:blur(0)}}
@@ -264,7 +267,7 @@ body.intro-locked{overflow:hidden}
 .cine-big{font-size:clamp(30px,6.4vw,68px);font-weight:900;line-height:1.12;margin:0;text-transform:uppercase}
 .cine-big .w2line{display:block}
 .cine-big .wd{display:inline-block;opacity:0;animation:introUp .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
-.cine-big .grad{background:linear-gradient(92deg,var(--cyan),#d8c49a,var(--cyan));background-size:200% 100%;
+.cine-big .grad{background:linear-gradient(92deg,#c9a86a,#d29a84,#9db08c,#c9a86a);background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 .cine-smallmark{width:54px;height:54px;margin:0 auto 20px;border-radius:16px;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(145deg,#e8cf9a,#7d6a4f);font-size:26px;color:#120e0a;font-weight:900;box-shadow:0 16px 44px #7d6a4f55}
@@ -586,7 +589,7 @@ body.intro-locked{overflow:hidden}
         vx: (Math.random() - 0.5) * 0.0004,
         vy: -(0.00025 + Math.random() * 0.0009),
         r: 0.7 + Math.random() * 2.0, a: 0.25 + Math.random() * 0.65,
-        hue: Math.random() < 0.55 ? "201,168,106" : "216,196,154",
+        hue: ["201,168,106","210,154,132","157,176,140","176,125,79"][Math.floor(Math.random()*4)],
         ph: Math.random() * Math.PI * 2
       });
     }

@@ -98,6 +98,13 @@ body.cinematic .reveal:nth-child(1){transition-delay:.05s}
 body.cinematic .reveal:nth-child(2){transition-delay:.12s}
 body.cinematic .reveal:nth-child(3){transition-delay:.19s}
 body.cinematic .reveal:nth-child(n+4){transition-delay:.26s}
+/* opt-in cinematic section cuts: heading rule sweeps in, gold cut line flashes */
+body.cinematic .sec-head .bar{transform:scaleX(0);transform-origin:left center;transition:transform .8s .2s cubic-bezier(.2,.7,.2,1)}
+body.cinematic .sec-head.in .bar{transform:scaleX(1)}
+.cine-cut{position:fixed;left:0;right:0;top:50%;height:2px;z-index:60;pointer-events:none;opacity:0;transform:scaleX(0);transform-origin:left center;
+  background:linear-gradient(90deg,transparent,#c9a86a 30%,#e8cf9a 50%,#d29a84 72%,transparent)}
+body.cinematic .cine-cut.sweep{animation:cineCut .45s cubic-bezier(.6,.05,.2,1) forwards}
+@keyframes cineCut{0%{opacity:0;transform:scaleX(0)}18%{opacity:1}70%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
 
 /* sections */
 section{margin-top:74px}
@@ -330,7 +337,7 @@ body.intro-locked{overflow:hidden}
 @media print{
   @page{margin:14mm}
   body{background:#fff!important;color:#171008!important}
-  nav,#intro,#glow,.orb,.replay-link,.intro-bar,.demo-badge,.cine-grain{display:none!important}
+  nav,#intro,#glow,.orb,.replay-link,.intro-bar,.demo-badge,.cine-grain,.cine-cut{display:none!important}
   body.intro-locked{overflow:visible}
   .wrap{max-width:none;padding:0}
   .hero{padding-top:0}
@@ -470,6 +477,7 @@ body.intro-locked{overflow:hidden}
 
 <div class="orb one"></div><div class="orb two"></div>
 <div id="glow"></div>
+<div class="cine-cut" id="cineCut" aria-hidden="true"></div>
 
 <nav>
   <div class="nav-in">
@@ -859,6 +867,28 @@ body.intro-locked{overflow:hidden}
     cinematicBtn.addEventListener("click", function(){
       applyCinematic(!document.body.classList.contains("cinematic"));
     });
+  }
+
+  /* --- cinematic section cuts: a gold rule flashes at the entering
+     section's heading — only while cinematic mode is on --- */
+  var cutEl = document.getElementById("cineCut");
+  if (cutEl && !reduced && "IntersectionObserver" in window) {
+    var cutIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        if (!document.body.classList.contains("cinematic")) return;
+        var head = en.target.querySelector(".sec-head h2");
+        if (head) {
+          var r = head.getBoundingClientRect();
+          var y = Math.min(window.innerHeight * 0.88, Math.max(window.innerHeight * 0.12, r.top + r.height / 2));
+          cutEl.style.top = y + "px";
+        }
+        cutEl.classList.remove("sweep");
+        void cutEl.offsetWidth; /* restart the animation */
+        cutEl.classList.add("sweep");
+      });
+    }, {threshold: 0.18});
+    document.querySelectorAll("section[id]").forEach(function(s){ cutIo.observe(s); });
   }
 
   /* --- cursor glow (desktop only) --- */

@@ -24,6 +24,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/poster-artvault.jpg" as="image" fetchpriority="high">
 <style>
 :root{
   --cyan:#c9a86a; --sage:#9db08c; --rose:#d29a84; --copper:#b07d4f; --violet:#b07d4f; --bg:#0c0a08; --panel:#171410cc; --line:#3a3428;
@@ -472,7 +473,7 @@ body.intro-locked{overflow:hidden}
     <div class="grid">
 
       <article class="card reveal">
-        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/poster-artvault.jpg" src="assets/demo-artvault.mp4" aria-label="ArtVault demo video"></video><span class="demo-badge">▶ DEMO</span></div>
+        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/poster-artvault.jpg" src="assets/demo-artvault.mp4" width="854" height="480" aria-label="ArtVault demo video"></video><span class="demo-badge">▶ DEMO</span></div>
         <div class="body">
           <span class="tag">FLUTTER · WEB + ANDROID</span>
           <h3>ArtVault — Private Gallery</h3>
@@ -487,7 +488,7 @@ body.intro-locked{overflow:hidden}
       </article>
 
       <article class="card reveal">
-        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/poster-tictactoe.jpg" src="assets/demo-tictactoe.mp4" aria-label="Tic Tac Toe 3D gameplay demo video"></video><span class="demo-badge">▶ DEMO</span></div>
+        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/poster-tictactoe.jpg" src="assets/demo-tictactoe.mp4" width="854" height="480" aria-label="Tic Tac Toe 3D gameplay demo video"></video><span class="demo-badge">▶ DEMO</span></div>
         <div class="body">
           <span class="tag">ANDROID · OPENGL ES 3.0</span>
           <h3>Tic Tac Toe 3D — Neon Future</h3>
@@ -502,7 +503,7 @@ body.intro-locked{overflow:hidden}
       </article>
 
       <article class="card reveal">
-        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/aqua3d-game.jpg" src="assets/demo-aqua3d.mp4" aria-label="Aqua Rivals 3D gameplay demo video"></video><span class="demo-badge">▶ DEMO</span></div>
+        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/aqua3d-game.jpg" src="assets/demo-aqua3d.mp4" width="720" height="405" aria-label="Aqua Rivals 3D gameplay demo video"></video><span class="demo-badge">▶ DEMO</span></div>
         <div class="body">
           <span class="tag">DESKTOP · PANDA3D</span>
           <h3>Aqua Rivals 3D</h3>
@@ -515,7 +516,7 @@ body.intro-locked{overflow:hidden}
       </article>
 
       <article class="card reveal">
-        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/aqua2d-game.jpg" src="assets/demo-aqua2d.mp4" aria-label="Aqua Rivals 2D demo video"></video><span class="demo-badge">▶ DEMO</span></div>
+        <div class="thumb"><video muted loop playsinline preload="metadata" poster="assets/aqua2d-game.jpg" src="assets/demo-aqua2d.mp4" width="720" height="504" aria-label="Aqua Rivals 2D demo video"></video><span class="demo-badge">▶ DEMO</span></div>
         <div class="body">
           <span class="tag">DESKTOP · PYGAME</span>
           <h3>Aqua Rivals 2D</h3>
@@ -617,7 +618,7 @@ body.intro-locked{overflow:hidden}
     sizeCanvas();
     window.addEventListener("resize", sizeCanvas);
     var parts = [];
-    for (var i = 0; i < (isCoarse ? 55 : 110); i++) { /* fewer particles on touch devices: main-thread budget */
+    for (var i = 0; i < (isCoarse ? 35 : 110); i++) { /* fewer particles on touch devices: main-thread budget */
       parts.push({
         x: Math.random(), y: Math.random(),
         vx: (Math.random() - 0.5) * 0.0004,

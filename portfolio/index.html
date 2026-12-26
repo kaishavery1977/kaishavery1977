@@ -327,6 +327,53 @@ body.intro-locked{overflow:hidden}
   .intro-bar{bottom:calc(5vh + 34px)}
 }
 
+/* --- micro-polish + certifications (filter pills, foil-glass cards, lightbox) --- */
+::selection{background:#c9a86a;color:#171008}
+html{scrollbar-color:#b07d4f #120e0a}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#120e0a}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#c9a86a,#b07d4f);border-radius:99px;border:2px solid #120e0a}
+.cert-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.1em;color:#ecd9ab;border:1px solid rgba(201,168,106,.5);background:rgba(201,168,106,.1);padding:5px 11px;border-radius:999px;white-space:nowrap}
+.cert-filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px}
+.cert-pill{appearance:none;font:inherit;font-size:13px;font-weight:700;color:var(--mut);background:rgba(23,20,16,.72);border:1px solid var(--line);padding:9px 17px;border-radius:999px;cursor:pointer;min-height:44px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:color .25s,border-color .25s,background .25s}
+.cert-pill:hover{color:#fff;border-color:var(--cyan)}
+.cert-pill.is-on{color:#171008;background:linear-gradient(180deg,#e8cf9a,#c9a86a);border-color:transparent}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px}
+.cert-card{--tint:#c9a86a;perspective:900px}
+.cert-card[data-cat="sim"]{--tint:#d29a84}
+.cert-card[data-cat="courses"]{--tint:#9db08c}
+.cert-card.cert-hide{display:none}
+.cert-in{background:rgba(23,20,16,.78);border:1px solid var(--line);border-top:2px solid var(--tint);border-radius:18px;overflow:hidden;height:100%;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.cert-card:hover .cert-in{box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.cert-thumb{position:relative;aspect-ratio:10/7;overflow:hidden;background:radial-gradient(600px 300px at 50% 0%,#241c10,transparent 70%),#0c0a08;border-bottom:1px solid var(--line)}
+.cert-thumb img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cert-card:hover .cert-thumb img{transform:scale(1.045)}
+@media (pointer:fine){
+  .cert-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(236,217,171,.28) 48%,rgba(255,255,255,.12) 52%,transparent 68%);transform:translateX(-130%);pointer-events:none}
+  .cert-card:hover .cert-thumb::after{transform:translateX(130%);transition:transform .9s ease}
+}
+.cert-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.cert-issuer{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--tint)}
+.cert-body h3{margin:0;font-size:16.5px;line-height:1.35}
+.cert-date{margin:0;font-size:12.5px;color:var(--mut)}
+.cert-desc{margin:0;font-size:13px;line-height:1.5;color:#cbbd9d}
+.cert-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.cert-actions .mini{display:inline-flex;align-items:center;min-height:40px}
+.lightbox{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px}
+.lightbox[hidden]{display:none}
+.lb-backdrop{position:absolute;inset:0;background:rgba(5,4,2,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lb-box{position:relative;margin:0;max-width:min(920px,94vw);width:100%;background:#171410;border:1px solid rgba(201,168,106,.45);border-radius:20px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7);animation:lbIn .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lbIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:none}}
+.lb-box img{display:block;width:100%;max-height:68vh;object-fit:contain;background:#0c0a08}
+.lb-box figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line)}
+.lb-box figcaption strong{font-size:15px}
+.lb-box figcaption span{font-size:13px;color:var(--mut)}
+.lb-box figcaption a{margin-left:auto;color:#ecd9ab;font-weight:700;font-size:13px}
+.lb-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.65);color:#fff;font-size:17px;cursor:pointer;z-index:2}
+.lb-close:hover{background:#c9a86a;color:#171008}
+.client-strip{margin-top:16px;background:rgba(23,20,16,.78);border:1px solid var(--line);border-left:3px solid var(--copper);border-radius:18px;padding:20px 22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.client-strip h3{margin:6px 0 8px;font-size:18px}
+.client-strip p{margin:0;color:var(--mut);line-height:1.55;font-size:14px;max-width:760px}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
@@ -337,17 +384,19 @@ body.intro-locked{overflow:hidden}
 @media print{
   @page{margin:14mm}
   body{background:#fff!important;color:#171008!important}
-  nav,#intro,#glow,.orb,.replay-link,.intro-bar,.demo-badge,.cine-grain,.cine-cut{display:none!important}
+  nav,#intro,#glow,.orb,.replay-link,.intro-bar,.demo-badge,.cine-grain,.cine-cut,.cert-filters,.lightbox{display:none!important}
   body.intro-locked{overflow:visible}
   .wrap{max-width:none;padding:0}
   .hero{padding-top:0}
   h1,h2,h3,.stat b,.tl-item .when{color:#171008!important}
   p,.sub,.meta,.contact-note,footer{color:#444!important}
-  .card,.skill,.tl-item,.stat,.contact{background:#fff!important;border:1px solid #ccc!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;break-inside:avoid}
+  .card,.skill,.tl-item,.stat,.contact,.cert-card,.cert-in,.client-strip{background:#fff!important;border:1px solid #ccc!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;break-inside:avoid}
   .btn,.tag,.chip{box-shadow:none!important}
   .btn-primary{background:#e8cf9a!important;color:#171008!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .thumb{height:auto!important}
   .thumb video,.thumb img{max-height:180px}
+  .cert-thumb{height:auto!important}
+  .cert-thumb img{max-height:160px;object-fit:contain}
   a{color:#171008!important;text-decoration:none}
   .reveal{opacity:1!important;transform:none!important}
 }
@@ -457,7 +506,7 @@ body.intro-locked{overflow:hidden}
       <div class="cine-stats">
         <div class="cine-stat"><b>4</b><span>Shipped projects</span></div>
         <div class="cine-stat"><b>113</b><span>KB · smallest APK</span></div>
-        <div class="cine-stat"><b>248</b><span>Tests in ArtVault</span></div>
+        <div class="cine-stat"><b>44</b><span>Test files in ArtVault</span></div>
         <div class="cine-stat"><b>2</b><span>Platforms · one codebase</span></div>
       </div>
       <p class="cine-stats-note">Kais Havery · Kalyan, India · Open to internships</p>
@@ -483,7 +532,7 @@ body.intro-locked{overflow:hidden}
   <div class="nav-in">
     <a class="brand" href="#top">KAIS<b>.</b>HAVERY</a>
     <div class="nav-links">
-      <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+      <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#certifications">Certs</a><a href="#contact">Contact</a>
     </div>
     <button class="sound-btn" id="soundBtn" aria-pressed="true">🔊 Sound: On</button>
   </div>
@@ -504,7 +553,7 @@ body.intro-locked{overflow:hidden}
     <div class="stats reveal">
       <div class="stat"><b data-count="4">4</b><span>SHIPPED PROJECTS</span></div>
       <div class="stat"><b data-count="113">113</b><span>KB — SMALLEST APK</span></div>
-      <div class="stat"><b data-count="248">248</b><span>TESTS IN ARTVAULT</span></div>
+      <div class="stat"><b data-count="44">44</b><span>TEST FILES IN ARTVAULT</span></div>
       <div class="stat"><b data-count="2">2</b><span>PLATFORMS, ONE CODEBASE</span></div>
     </div>
   </header>
@@ -518,8 +567,8 @@ body.intro-locked{overflow:hidden}
         <div class="body">
           <span class="tag">FLUTTER · WEB + ANDROID</span>
           <h3>ArtVault — Private Gallery</h3>
-          <p>Secure offline-first art collection manager. One Flutter codebase for web and Android with real-time sync in ~2–3 seconds, AES-256 encrypted vault, biometrics + on-device face unlock, and server-verified Pro purchases.</p>
-          <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">Firebase</span><span class="chip">Supabase</span><span class="chip">Hive AES-256</span><span class="chip">ML Kit</span></div>
+          <p>Secure offline-first art collection manager. One Flutter codebase for web and Android with real-time sync in ~2–3 seconds, AES-256 encrypted vault, biometrics + on-device face unlock, and server-verified Pro purchases. Built at scale — 158 Dart files (~50,700 lines) with 44 test files.</p>
+          <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">Firebase</span><span class="chip">Supabase</span><span class="chip">Hive AES-256</span><span class="chip">ML Kit</span><span class="chip">44 test files</span></div>
           <div class="links">
             <a class="mini solid sfx" href="https://artvault-d69d0.web.app/" target="_blank" rel="noopener">🌐 Live web app</a>
             <a class="mini line sfx" href="https://github.com/kaishavery1977/artvault" target="_blank" rel="noopener">Source ↗</a>
@@ -533,7 +582,7 @@ body.intro-locked{overflow:hidden}
         <div class="body">
           <span class="tag">ANDROID · OPENGL ES 3.0</span>
           <h3>Tic Tac Toe 3D — Neon Future</h3>
-          <p>A native 3D game with a from-scratch OpenGL engine (no Unity/Gradle/assets), perfect minimax AI, and authoritative online multiplayer. Signed APK ≈ 113 KB with a playable browser demo.</p>
+          <p>A native 3D game with a from-scratch OpenGL engine (no Unity/Gradle/assets), perfect minimax AI, and authoritative online multiplayer. Perfect-play minimax verified over 200 games with zero losses. Signed APK ≈ 113 KB with a playable browser demo.</p>
           <div class="chips"><span class="chip">Java</span><span class="chip">OpenGL ES</span><span class="chip">GLSL</span><span class="chip">Python backend</span><span class="chip">Minimax</span></div>
           <div class="links">
             <a class="mini solid sfx" href="./tictactoe-demo.html">▶ Play browser demo</a>
@@ -571,6 +620,11 @@ body.intro-locked{overflow:hidden}
       </article>
 
     </div>
+    <div class="client-strip reveal">
+      <span class="tag" style="--tint:#b07d4f">CLIENT WORK · AUTOMATION</span>
+      <h3>Client Landing Pages &amp; Practical Automation</h3>
+      <p>Modern responsive landing pages and websites for clients — clean presentation, mobile-first usability, and fast iteration from concept to publishable prototype — plus practical AI-assisted automations that reduce repetitive everyday work.</p>
+    </div>
   </section>
 
   <section id="skills">
@@ -579,23 +633,168 @@ body.intro-locked{overflow:hidden}
       <div class="skill reveal"><h3>💻 Languages</h3><p>Dart · Java · Python · HTML · SQL</p></div>
       <div class="skill reveal"><h3>📱 Mobile &amp; Games</h3><p>Flutter · Android SDK · OpenGL ES / GLSL · Panda3D · Pygame · custom engines</p></div>
       <div class="skill reveal"><h3>☁️ Cloud &amp; Backend</h3><p>Firebase · Firestore · Supabase · REST APIs · real-time sync · offline-first storage</p></div>
-      <div class="skill reveal"><h3>🧪 Quality &amp; Tools</h3><p>Git &amp; GitHub · GitHub Actions · CodeQL · Gitleaks · Lighthouse CI · unit/widget testing</p></div>
-      <div class="skill reveal"><h3>🤖 AI-Assisted Dev</h3><p>Vibe coding workflows · Generative AI tools · rapid prototyping with tests &amp; CI guardrails</p></div>
-      <div class="skill reveal"><h3>🧭 Strengths</h3><p>Team collaboration · adaptive learning · technical communication · proactive execution</p></div>
+      <div class="skill reveal"><h3>🧪 Quality &amp; Tools</h3><p>Git &amp; GitHub · GitHub Actions · CodeQL · Gitleaks · Lighthouse CI · unit/widget testing · PyInstaller · Inno Setup · Linux basics</p></div>
+      <div class="skill reveal"><h3>🤖 AI-Assisted Dev</h3><p>ChatGPT workflows · Generative AI tools · AI-assisted debugging · rapid prototyping with tests &amp; CI guardrails</p></div>
+      <div class="skill reveal"><h3>📊 Data &amp; Productivity</h3><p>DBMS · SQL · Microsoft Office Suite · data analysis</p></div>
     </div>
   </section>
 
   <section id="journey">
     <div class="sec-head reveal"><h2>Education &amp; Certifications</h2><div class="bar"></div></div>
     <div class="tl">
-      <div class="tl-item reveal"><div class="when">2026 — Now</div><div><h3>BSc Computer Science (Second Year)</h3><p>Smt. Chandibai Himathmal Mansukhani College, Kalyan, Maharashtra.</p></div></div>
-      <div class="tl-item reveal"><div class="when">Oct 2026</div><div><h3>Qiskit Fall Fest 2026 — IBM Quantum</h3><p>Participation certificate for the official IBM Quantum event.</p></div></div>
-      <div class="tl-item reveal"><div class="when">Mar 2026</div><div><h3>AI Tools &amp; ChatGPT Workshop — Be10x</h3><p>AI presentations, data analysis, coding and debugging workflows.</p></div></div>
-      <div class="tl-item reveal"><div class="when">Jun 2026</div><div><h3>Deloitte Job Simulations — Forage</h3><p>Cyber security and Data Analytics (incl. forensic technology) practical-task certificates.</p></div></div>
-      <div class="tl-item reveal"><div class="when">2021 – 2022</div><div><h3>Introduction to AI — Procoders SUPER CODERS</h3><p>Foundational artificial intelligence program (Sep 2021 – Feb 2022).</p></div></div>
+      <div class="tl-item reveal"><div class="when">Second year</div><div><h3>BSc Computer Science</h3><p>Smt. Chandibai Himathmal Mansukhani College, Kalyan, Maharashtra — undergraduate, in progress.</p></div></div>
+      <div class="tl-item reveal"><div class="when">Coursework</div><div><h3>Interactive CS Technical Architecture Model</h3><p>Physical model built from structured eco-materials demonstrating hardware architecture principles to first-year students through tangible mechanics.</p></div></div>
+      <div class="tl-item reveal"><div class="when">Coursework</div><div><h3>Java Inheritance &amp; Polymorphism Posters</h3><p>Educational posters and multi-tier charts explaining Java inheritance, polymorphism, and class hierarchies through real-world behavioral analogies.</p></div></div>
+      <div class="tl-item reveal"><div class="when">Research</div><div><h3>Self-Presentation on Instagram: Authenticity or Performance</h3><p>800-word qualitative research critique synthesizing platform presentation and user-interaction observations.</p></div></div>
     </div>
   </section>
 
+  <section id="certifications">
+    <div class="sec-head reveal"><h2>Certifications</h2><span class="cert-badge">✓ 9 verified certificates</span><div class="bar"></div></div>
+    <div class="cert-filters reveal" role="group" aria-label="Filter certificates">
+      <button type="button" class="cert-pill is-on" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="cert-pill" data-filter="ai" aria-pressed="false">AI</button>
+      <button type="button" class="cert-pill" data-filter="sim" aria-pressed="false">Simulations</button>
+      <button type="button" class="cert-pill" data-filter="courses" aria-pressed="false">Courses &amp; Events</button>
+    </div>
+    <div class="cert-grid">
+      <article class="cert-card reveal" data-cat="ai">
+        <div class="cert-in">
+          <div class="cert-thumb"><img src="assets/certs/skillquest-generative-ai.jpg" width="1000" height="707" alt="Generative AI Literacy Certificate certificate preview" loading="lazy"></div>
+          <div class="cert-body">
+            <span class="cert-issuer">SkillQuest</span>
+            <h3>Generative AI Literacy Certificate</h3>
+            <p class="cert-date">21 December 2026</p>
+            <p class="cert-desc">Generative AI literacy certificate (No. 31256201).</p>
+            <div class="cert-actions">
+              <button type="button" class="mini solid cert-preview-btn" data-cert="skillquest-generative-ai" data-title="Generative AI Literacy Certificate" data-meta="SkillQuest · 21 December 2026" aria-label="Preview Generative AI Literacy Certificate certificate">👁 Preview</button>
+              <a class="mini line" href="assets/certs/skillquest-generative-ai.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-in">
+          <div class="cert-thumb"><img src="assets/certs/uiux-designverse-iitb.jpg" width="1000" height="719" alt="UI/UX DesignVerse 3.0 Workshop certificate preview" loading="lazy"></div>
+          <div class="cert-body">
+            <span class="cert-issuer">Techfest · IIT Bombay</span>
+            <h3>UI/UX DesignVerse 3.0 Workshop</h3>
+            <p class="cert-date">15–16 December 2026</p>
+            <p class="cert-desc">Workshop held at Techfest, IIT Bombay — in association with Craw Cyber Security.</p>
+            <div class="cert-actions">
+              <button type="button" class="mini solid cert-preview-btn" data-cert="uiux-designverse-iitb" data-title="UI/UX DesignVerse 3.0 Workshop" data-meta="Techfest · IIT Bombay · 15–16 December 2026" aria-label="Preview UI/UX DesignVerse 3.0 Workshop certificate">👁 Preview</button>
+              <a class="mini line" href="assets/certs/uiux-designverse-iitb.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-in">
+          <div class="cert-thumb"><img src="assets/certs/qiskit-fall-fest-2026.jpg" width="1000" height="563" alt="Qiskit Fall Fest 2026 certificate preview" loading="lazy"></div>
+          <div class="cert-body">
+            <span class="cert-issuer">IBM Quantum</span>
+            <h3>Qiskit Fall Fest 2026</h3>
+            <p class="cert-date">9 October 2026</p>
+            <p class="cert-desc">Participation in an official IBM Quantum event.</p>
+            <div class="cert-actions">
+              <button type="button" class="mini solid cert-preview-btn" data-cert="qiskit-fall-fest-2026" data-title="Qiskit Fall Fest 2026" data-meta="IBM Quantum · 9 October 2026" aria-label="Preview Qiskit Fall Fest 2026 certificate">👁 Preview</button>
+              <a class="mini line" href="assets/certs/qiskit-fall-fest-2026.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="cert-card reveal" data-cat="sim">
+        <div class="cert-in">
+          <div class="cert-thumb"><img src="assets/certs/forage-customer-service.jpg" width="1000" height="707" alt="Customer Service Job Simulation certificate preview" loading="lazy"></div>
+          <div class="cert-body">
+            <span class="cert-issuer">Forage</span>
+            <h3>Customer Service Job Simulation</h3>
+            <p class="cert-date">27 June 2026</p>
+            <p class="cert-desc">Password-reset assistance and client withdrawal workflow.</p>
+            <div class="cert-actions">
+              <button type="button" class="mini solid cert-preview-btn" data-cert="forage-customer-service" data-title="Customer Service Job Simulation" data-meta="Forage · 27 June 2026" aria-label="Preview Customer Service Job Simulation certificate">👁 Preview</button>
+              <a class="mini line" href="assets/certs/forage-customer-service.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="cert-card reveal" data-cat="sim">
+        <div class="cert-in">
+          <div class="cert-thumb"><img src="assets/certs/deloitte-cyber-simulation.jpg" width="1000" height="707" alt="Cyber Job Simulation certificate preview" loading="lazy"></div>
+          <div class="cert-body">
+            <span class="cert-issuer">Deloitte · Forage</span>
+            <h3>Cyber Job Simulation</h3>
+            <p class="cert-date">5 June 2026</p>
+            <p class="cert-desc">Practical cybersecurity tasks, Deloitte via Forage.</p>
+            <div class="cert-actions">
+              <button type="button" class="mini solid cert-preview-btn" data-cert="deloitte-cyber-simulation" data-title="Cyber Job Simulation" data-meta="Deloitte · Forage · 5 June 2026" aria-label="Preview Cyber Job Simulation certificate">👁 Preview</button>
+              <a class="mini line" href="assets/certs/deloitte-cyber-simulation.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="cert-card reveal" data-cat="sim">
+        <div class="cert-in">
+          <div class="cert-thumb"><img src="assets/certs/deloitte-data-analytics.jpg" width="1000" height="707" alt="Data Analytics Job Simulation certificate preview" loading="lazy"></div>
+          <div class="cert-body">
+            <span class="cert-issuer">Deloitte · Forage</span>
+            <h3>Data Analytics Job Simulation</h3>
+            <p class="cert-date">Jan – Jun 2026 · Issued 5 June 2026</p>
+            <p class="cert-desc">Data analysis and forensic technology tasks, Deloitte via Forage.</p>
+            <div class="cert-actions">
+              <button type="button" class="mini solid cert-preview-btn" data-cert="deloitte-data-analytics" data-title="Data Analytics Job Simulation" data-meta="Deloitte · Forage · Jan – Jun 2026 · Issued 5 June 2026" aria-label="Preview Data Analytics Job Simulation certificate">👁 Preview</button>
+              <a class="mini line" href="assets/certs/deloitte-data-analytics.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="cert-card reveal" data-cat="ai">
+        <div class="cert-in">
+          <div class="cert-thumb"><img src="assets/certs/be10x-ai-tools-chatgpt.jpg" width="1000" height="667" alt="AI Tools and ChatGPT Workshop certificate preview" loading="lazy"></div>
+          <div class="cert-body">
+            <span class="cert-issuer">Be10x</span>
+            <h3>AI Tools &amp; ChatGPT Workshop</h3>
+            <p class="cert-date">8 March 2026</p>
+            <p class="cert-desc">AI presentations, data analysis, coding and debugging workflows.</p>
+            <div class="cert-actions">
+              <button type="button" class="mini solid cert-preview-btn" data-cert="be10x-ai-tools-chatgpt" data-title="AI Tools and ChatGPT Workshop" data-meta="Be10x · 8 March 2026" aria-label="Preview AI Tools and ChatGPT Workshop certificate">👁 Preview</button>
+              <a class="mini line" href="assets/certs/be10x-ai-tools-chatgpt.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-in">
+          <div class="cert-thumb"><img src="assets/certs/icat-participation.jpg" width="1000" height="708" alt="Internship Common Aptitude Test certificate preview" loading="lazy"></div>
+          <div class="cert-body">
+            <span class="cert-issuer">ICAT</span>
+            <h3>Internship Common Aptitude Test</h3>
+            <p class="cert-date">22 January 2026</p>
+            <p class="cert-desc">National internship aptitude test — participation certificate.</p>
+            <div class="cert-actions">
+              <button type="button" class="mini solid cert-preview-btn" data-cert="icat-participation" data-title="Internship Common Aptitude Test" data-meta="ICAT · 22 January 2026" aria-label="Preview Internship Common Aptitude Test certificate">👁 Preview</button>
+              <a class="mini line" href="assets/certs/icat-participation.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="cert-card reveal" data-cat="ai">
+        <div class="cert-in">
+          <div class="cert-thumb"><img src="assets/certs/procoders-intro-ai.jpg" width="1000" height="750" alt="Introduction to Artificial Intelligence certificate preview" loading="lazy"></div>
+          <div class="cert-body">
+            <span class="cert-issuer">Procoders · SUPER CODERS</span>
+            <h3>Introduction to Artificial Intelligence</h3>
+            <p class="cert-date">Sep 2021 – Feb 2022 · Issued 20 Mar 2022</p>
+            <p class="cert-desc">Foundational artificial intelligence program (SUPER CODERS).</p>
+            <div class="cert-actions">
+              <button type="button" class="mini solid cert-preview-btn" data-cert="procoders-intro-ai" data-title="Introduction to Artificial Intelligence" data-meta="Procoders · SUPER CODERS · Sep 2021 – Feb 2022 · Issued 20 Mar 2022" aria-label="Preview Introduction to Artificial Intelligence certificate">👁 Preview</button>
+              <a class="mini line" href="assets/certs/procoders-intro-ai.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
   <section id="contact">
     <div class="contact reveal">
       <h2>Let’s build something together</h2>
@@ -612,9 +811,8 @@ body.intro-locked{overflow:hidden}
           </div>
           <div class="cta-group" role="group" aria-label="Resume downloads">
             <span class="cta-group-label">Resume</span>
-            <a class="btn btn-primary sfx" href="assets/Kais_Havery_Resume_ATS.pdf" download="Kais_Havery_Resume.pdf">⬇ Download PDF</a>
-            <a class="btn btn-ghost sfx" href="assets/Kais_Havery_Resume_ATS.pdf" target="_blank" rel="noopener">👁 View PDF</a>
-            <a class="btn btn-ghost sfx" href="assets/Kais_Havery_Resume_ATS.docx" download="Kais_Havery_Resume.docx">⬇ Download DOCX</a>
+            <a class="btn btn-primary sfx" href="assets/Kais_Havery_Resume.pdf" download="Kais_Havery_Resume.pdf">⬇ Download PDF</a>
+            <a class="btn btn-ghost sfx" href="assets/Kais_Havery_Resume.pdf" target="_blank" rel="noopener">👁 View PDF</a>
           </div>
         </div>
         <p class="contact-note">Opens a ready-to-send enquiry in your mail app (mobile asks which app you prefer) — just add your details and hit Send. On desktop it opens Gmail compose directly. <a id="gmailBtn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kaishavery1977@gmail.com&amp;su=Internship%20%2F%20Project%20Enquiry%20for%20Kais%20Havery&amp;body=Hi%20Kais%2C%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity%20with%20you.%0A%0AOpportunity%20%2F%20role%3A%0A%0AProject%20details%3A%0A%0ATimeline%20%2F%20duration%3A%0A%0APlease%20let%20me%20know%20a%20convenient%20time%20to%20talk.%0A%0ARegards%2C%0A%5BYour%20Name%5D%0A%5BYour%20Organisation%5D">Open in Gmail ↗</a></p>
@@ -625,6 +823,18 @@ body.intro-locked{overflow:hidden}
   <footer>Crafted with pride by <b>Kais Havery</b> · © 2026 · <span class="heart">♥</span> Built as a single static page — no tracking.<br><button type="button" class="replay-link" id="replayIntro">↺ Replay intro</button><button type="button" class="replay-link" id="cinematicModeBtn">🏞 Cinematic mode: off</button></footer>
 </main>
 
+<div class="lightbox" id="certLightbox" role="dialog" aria-modal="true" aria-labelledby="certLightTitle" hidden>
+  <div class="lb-backdrop" data-lb-close></div>
+  <figure class="lb-box">
+    <button type="button" class="lb-close" data-lb-close aria-label="Close preview">✕</button>
+    <img id="certLightImg" src="" alt="">
+    <figcaption>
+      <strong id="certLightTitle"></strong>
+      <span id="certLightMeta"></span>
+      <a id="certLightPdf" href="#" target="_blank" rel="noopener">View PDF ↗</a>
+    </figcaption>
+  </figure>
+</div>
 <script>
 (function(){
   "use strict";
@@ -636,7 +846,7 @@ body.intro-locked{overflow:hidden}
      film ONLY arms sound — it never skips. The explicit Skip button (and
      Escape) is the only thing that skips. Deep links + reduced-motion bypass. */
   var intro = document.getElementById("intro");
-  var hasAnchor = /(^#)(projects|skills|journey|contact)$/.test(window.location.hash);
+  var hasAnchor = /(^#)(projects|skills|journey|certifications|contact)$/.test(window.location.hash);
   var introTimers = [], introRaf = null;
   /* Touch devices get a tighter 12s cut of the same film (still readable holds). */
   var isCoarse = window.matchMedia("(pointer: coarse)").matches;
@@ -891,6 +1101,106 @@ body.intro-locked{overflow:hidden}
     document.querySelectorAll("section[id]").forEach(function(s){ cutIo.observe(s); });
   }
 
+  /* --- hero stat counters: count up once when revealed --- */
+  var statNums = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window && !reduced && statNums.length) {
+    var countedStats = false;
+    var countUp = function(el){
+      var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+      var t0 = null;
+      var step = function(ts){
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / 1200);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    var statsEl = document.querySelector(".stats");
+    if (statsEl) {
+      var statIo = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting && !countedStats) {
+            countedStats = true;
+            statNums.forEach(countUp);
+            statIo.disconnect();
+          }
+        });
+      }, {threshold: 0.3});
+      statIo.observe(statsEl);
+    }
+  }
+
+  /* --- certifications: category filter pills --- */
+  var certPills = document.querySelectorAll(".cert-pill");
+  certPills.forEach(function(pill){
+    pill.addEventListener("click", function(){
+      certPills.forEach(function(x){
+        var on = x === pill;
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var f = pill.getAttribute("data-filter");
+      document.querySelectorAll(".cert-card").forEach(function(card){
+        var show = f === "all" || card.getAttribute("data-cat") === f;
+        card.classList.toggle("cert-hide", !show);
+        if (show) card.classList.add("in"); /* re-shown cards must not stay invisible pre-reveal */
+      });
+    });
+  });
+
+  /* --- certifications: preview lightbox --- */
+  var certLb = document.getElementById("certLightbox");
+  if (certLb) {
+    var lbImg = document.getElementById("certLightImg");
+    var lbTitle = document.getElementById("certLightTitle");
+    var lbMeta = document.getElementById("certLightMeta");
+    var lbPdf = document.getElementById("certLightPdf");
+    var lbTrigger = null;
+    var openCert = function(btn){
+      var slug = btn.getAttribute("data-cert");
+      lbImg.src = "assets/certs/" + slug + ".jpg";
+      lbImg.alt = btn.getAttribute("data-title") + " certificate";
+      lbTitle.textContent = btn.getAttribute("data-title");
+      lbMeta.textContent = btn.getAttribute("data-meta");
+      lbPdf.href = "assets/certs/" + slug + ".pdf";
+      certLb.hidden = false;
+      document.body.style.overflow = "hidden";
+      lbTrigger = btn;
+      var closeBtn = certLb.querySelector(".lb-close");
+      if (closeBtn) closeBtn.focus();
+    };
+    var closeCert = function(){
+      certLb.hidden = true;
+      lbImg.src = "";
+      document.body.style.overflow = "";
+      if (lbTrigger) lbTrigger.focus();
+    };
+    document.querySelectorAll(".cert-preview-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){ openCert(btn); });
+    });
+    certLb.querySelectorAll("[data-lb-close]").forEach(function(el){
+      el.addEventListener("click", closeCert);
+    });
+    document.addEventListener("keydown", function(e){
+      if (!certLb.hidden && e.key === "Escape") closeCert();
+    });
+  }
+
+  /* --- certifications: subtle cursor tilt (fine pointers, motion-safe) --- */
+  if (!reduced && window.matchMedia("(pointer:fine)").matches) {
+    document.querySelectorAll(".cert-card").forEach(function(card){
+      var inner = card.querySelector(".cert-in");
+      if (!inner) return;
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        inner.style.transform = "rotateY(" + (px * 7).toFixed(2) + "deg) rotateX(" + (-py * 7).toFixed(2) + "deg)";
+      });
+      card.addEventListener("pointerleave", function(){ inner.style.transform = ""; });
+    });
+  }
   /* --- cursor glow (desktop only) --- */
   var glow = document.getElementById("glow");
   if (!reduced && window.matchMedia("(pointer:fine)").matches) {
@@ -921,7 +1231,7 @@ body.intro-locked{overflow:hidden}
         navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
       });
     }, {rootMargin: "-38% 0px -55% 0px"});
-    ["projects", "skills", "journey", "contact"].forEach(function(id){
+    ["projects", "skills", "journey", "certifications", "contact"].forEach(function(id){
       var s = document.getElementById(id); if (s) secIo.observe(s);
     });
   }
